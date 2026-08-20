@@ -1,15 +1,26 @@
-# ChrisCarpenter
+# Chris Carpenter
 
+I'm a founder/operator with 10+ years across enterprise sales, partnerships, financial services, and commercial operations.
 
-Commercial leader with 10+ years across enterprise sales, strategic partnerships, fintech, payments, and AI-enabled workflows.
+More recently, I've gotten hands-on with AI agents, automation, Codex, OpenClaw, and the workflows around them. Most of my background is commercial. The newer part is building the tools myself instead of handing the idea to somebody else.
 
-I use technical tools to improve account research, sales preparation, pipeline management, and business operations.
+## What I'm working on
 
-## Current Focus
+- Reusable skills and workflows for Codex, ChatGPT, and AI agents
+- Agent systems for research, sales preparation, writing, and operating work
+- Small prototypes that connect a business problem to something people can actually use
 
-- AI-assisted sales and GTM workflows
-- CRM and pipeline automation
-- API-enabled business processes
-- Practical applications of Claude, OpenAI Codex, GitHub, and automation tools
+## Selected work
 
+### [ai-skills](https://github.com/bizzycore/ai-skills)
+
+A compact set of reusable agent workflows with clear inputs, guardrails, and output expectations. It includes practical skills for writing, OpenClaw operations, troubleshooting, research, and document-heavy work.
+
+## Background
+
+I've built businesses, led enterprise deals, managed partnerships, and worked across fintech, payments, SaaS, and complex commercial operations. I use that experience to decide what an AI workflow should do, where it can fail, and whether it is useful outside a demo.
+
+## Contact
+
+[Email](mailto:chrisjohncarpenter@gmail.com)
 
