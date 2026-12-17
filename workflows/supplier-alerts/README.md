@@ -67,3 +67,15 @@ Use JSON > Parse JSON with one synthetic object from the sample node. Add a Rout
 
 Test each case without a live destination. In n8n, use a Switch on route instead. Never create purchase orders from counts.
 
+
+## Compare directly in n8n · free workflow
+
+[Download the SKU comparison JSON](supplier-monitor-n8n.json). This separate workflow compares two arrays inside n8n. Import into an empty workflow and execute manually. Replace the sample node with one input item containing prior and current arrays. Use unique sku strings, integer cents, three-letter currency and boolean available. No Apify account is needed for this version. It emits changed rows only and does not create a workbook. The sample yields two purchasing rows, one restock and one currency review. New and missing items go to review. The comparison code passed local tests. Hosted n8n execution is unverified.
+
+## Check an invoice in Make
+
+[Download the Make blueprint](invoice-make.json). Import into an empty scenario and leave scheduling off. Edit the first Tools module to supply a matched PO line, quantity, unit cost in cents, invoice amount in cents and tolerance. For the synthetic example 50 × 1,250 cents is 62,500 cents. The invoice has only 6,425 cents, a difference of −56,075 cents. The expected decision is REVIEW. This catches a possible quantity error in either direction. Use the same currency and tax treatment. The test completed in Make. Each scenario execution uses Make credits. No external orders or payments are created.
+
+## Optional MCP access
+
+Customers already using [Apify MCP](https://docs.apify.com/mcp) can limit Actor selection to `https://mcp.apify.com?tools=bizzycore/keep-my-columns`. Use your own authorized account. Inspect the schema before sharing any rows. Require a human decision for each billable call. The example client's local spending guard does not cover MCP or other independent runs. This configuration is optional and has not been live-tested.

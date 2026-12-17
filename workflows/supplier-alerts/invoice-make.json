@@ -1,0 +1,171 @@
+{
+  "name": "Flag supplier invoice differences against purchase order lines in cents",
+  "flow": [
+    {
+      "id": 1,
+      "module": "util:SetVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "po_line",
+            "value": "PO-702 / 01"
+          },
+          {
+            "name": "ordered_units",
+            "value": "50"
+          },
+          {
+            "name": "unit_cost_cents",
+            "value": "1250"
+          },
+          {
+            "name": "invoice_line_cents",
+            "value": "6425"
+          },
+          {
+            "name": "tolerance_cents",
+            "value": "50"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Enter one matched USD line in cents"
+        },
+        "interface": [
+          {
+            "name": "po_line",
+            "label": "po_line",
+            "type": "any"
+          },
+          {
+            "name": "ordered_units",
+            "label": "ordered_units",
+            "type": "any"
+          },
+          {
+            "name": "unit_cost_cents",
+            "label": "unit_cost_cents",
+            "type": "any"
+          },
+          {
+            "name": "invoice_line_cents",
+            "label": "invoice_line_cents",
+            "type": "any"
+          },
+          {
+            "name": "tolerance_cents",
+            "label": "tolerance_cents",
+            "type": "any"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "expected_cents",
+            "value": "{{1.ordered_units * 1.unit_cost_cents}}"
+          },
+          {
+            "name": "variance_cents",
+            "value": "{{1.invoice_line_cents - (1.ordered_units * 1.unit_cost_cents)}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 310,
+          "y": 0,
+          "name": "Compare invoice with ordered quantity \u00d7 unit cost"
+        },
+        "interface": [
+          {
+            "name": "expected_cents",
+            "label": "expected_cents",
+            "type": "any"
+          },
+          {
+            "name": "variance_cents",
+            "label": "variance_cents",
+            "type": "any"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:SetVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "line",
+            "value": "{{1.po_line}}"
+          },
+          {
+            "name": "difference_cents",
+            "value": "{{2.variance_cents}}"
+          },
+          {
+            "name": "decision",
+            "value": "{{if(abs(2.variance_cents) > 1.tolerance_cents; \"REVIEW\"; \"WITHIN TOLERANCE\")}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 620,
+          "y": 0,
+          "name": "Flag overcharges and undercharges for review"
+        },
+        "interface": [
+          {
+            "name": "line",
+            "label": "line",
+            "type": "any"
+          },
+          {
+            "name": "difference_cents",
+            "label": "difference_cents",
+            "type": "any"
+          },
+          {
+            "name": "decision",
+            "label": "decision",
+            "type": "any"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "autoCommit": true,
+      "sequential": false,
+      "confidential": true,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

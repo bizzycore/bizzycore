@@ -1,0 +1,83 @@
+{
+  "name": "Detect stockouts and supplier price changes across two SKU snapshots",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "manual"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"prior\": [\n    {\n      \"sku\": \"VALVE-007\",\n      \"cents\": 2450,\n      \"available\": true,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"CAP-042\",\n      \"cents\": 920,\n      \"available\": true,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"GASKET-014\",\n      \"cents\": 475,\n      \"available\": false,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"BOLT\",\n      \"cents\": 250,\n      \"available\": true,\n      \"currency\": \"USD\"\n    }\n  ],\n  \"current\": [\n    {\n      \"sku\": \"GASKET-014\",\n      \"cents\": 475,\n      \"available\": true,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"CAP-042\",\n      \"cents\": 920,\n      \"available\": false,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"VALVE-007\",\n      \"cents\": 2575,\n      \"available\": true,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"BOLT\",\n      \"cents\": 200,\n      \"available\": true,\n      \"currency\": \"EUR\"\n    }\n  ]\n}}];"
+      },
+      "name": "Supply prior and current SKU arrays",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        245,
+        0
+      ],
+      "id": "code1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const {prior,current}= $input.first().json;\nfunction index(rows){\n if(!Array.isArray(rows)||!rows.length||rows.length>5000) throw Error('Expected 1–5000 rows per export');\n const map=new Map();\n for(const r of rows){\n  const key=r.sku;\n  if(typeof key!=='string'||!key.trim()||key.trim()!==key||map.has(key)) throw Error('Blank or duplicate sku. Review exports.');\n  if(!Number.isSafeInteger(r.cents)||r.cents<0||typeof r.available!=='boolean'||!/^[A-Z]{3}$/.test(r.currency))throw Error('Use integer cents, ISO currency and boolean availability');\n  map.set(key,r);\n }\n return map;\n}\nconst old=index(prior),latest=index(current),out=[];\nfor(const sku of new Set([...old.keys(),...latest.keys()])){\n const a=old.get(sku),b=latest.get(sku),events=[];\n if(!a) events.push('new');\n else if(!b)events.push('missing');\n else {\n  if(a.currency!==b.currency)events.push('currency');\n  else if(a.cents!==b.cents)events.push(a.cents<b.cents?'increase':'decrease');\n  if(a.available!==b.available)events.push(b.available?'restock':'stockout');\n }\n const route=events.some(e=>['new','missing','currency'].includes(e))?'review':events.some(e=>['increase','stockout'].includes(e))?'purchasing':events.includes('restock')?'replenishment':'archive';\n if(events.length)out.push({json:{sku,route,events,deltaCents:a&&b&&a.currency===b.currency?b.cents-a.cents:null}});\n}\nreturn out.length?out:[{json:{route:'archive',events:[]}}];\n"
+      },
+      "name": "Compare by SKU and route exceptions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        0
+      ],
+      "id": "code2"
+    },
+    {
+      "id": "guide",
+      "name": "Read first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -315
+      ],
+      "parameters": {
+        "width": 675,
+        "height": 285,
+        "content": "## Compare two supplier exports without external requests\nClick Execute Workflow. Expect two purchasing decisions, one restock and one currency review. Open the final node for exceptions.\nReplace the sample node with one item containing prior and current arrays. Each row requires sku, cents, currency and available. Use integer cents and boolean stock status. Match exact unique SKU strings.\nUse a Switch on route for review, purchasing, replenishment or archive. No orders are placed. Keep production execution logs private."
+      }
+    }
+  ],
+  "connections": {
+    "Manual demo": {
+      "main": [
+        [
+          {
+            "node": "Supply prior and current SKU arrays",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supply prior and current SKU arrays": {
+      "main": [
+        [
+          {
+            "node": "Compare by SKU and route exceptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}
