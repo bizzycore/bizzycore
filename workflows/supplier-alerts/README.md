@@ -96,3 +96,10 @@ Test each case without a live destination. In n8n, use a Switch on route instead
 ## Optional MCP access
 
 Customers already using [Apify MCP](https://docs.apify.com/mcp) can limit Actor selection to `https://mcp.apify.com?tools=bizzycore/keep-my-columns`. Use your own authorized account. Inspect the schema before sharing any rows. Require a human decision for each billable call. The example client's local spending guard does not cover MCP or other independent runs. This configuration is optional and has not been live-tested.
+
+## Use the exceptions in your next buying decision
+
+- **Check a wholesale quote.** After a supplier raises prices, rerun landed cost, gross margin and cash tied up by payment terms before you accept the quote. The [Wholesale Deal Calculator ($39)](https://carpenterchris0.gumroad.com/l/wholesale-deal-calculator?utm_source=github&utm_medium=workflow&utm_campaign=supplier_cost_to_margin) is a separate Revenue Studio purchase.
+- **Compare alternate suppliers.** After a stockout, compare quoted costs and terms across vendors before choosing a replacement. See the [Supplier Bid Comparison Toolkit ($49)](https://carpenterchris0.gumroad.com/l/supplier-bid-comparison?utm_source=github&utm_medium=workflow&utm_campaign=stockout_to_bid_comparison), also a separate Revenue Studio purchase.
+
+The free workflow remains available above. These workbooks are optional and have separate checkouts.
