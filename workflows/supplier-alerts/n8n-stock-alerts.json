@@ -1,0 +1,83 @@
+{
+  "name": "Route supplier price and inventory changes without exposing rows",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "manual"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    \"prior\": 2,\n    \"current\": 2,\n    \"matched\": 2,\n    \"added\": 0,\n    \"reviewRows\": 0,\n    \"protectedConflicts\": 0,\n    \"increases\": 1,\n    \"decreases\": 0,\n    \"currencyChanges\": 1,\n    \"stockouts\": 0,\n    \"restocks\": 0\n  },\n  {\n    \"prior\": 2,\n    \"current\": 2,\n    \"matched\": 2,\n    \"added\": 0,\n    \"reviewRows\": 0,\n    \"protectedConflicts\": 0,\n    \"increases\": 1,\n    \"decreases\": 0,\n    \"currencyChanges\": 0,\n    \"stockouts\": 1,\n    \"restocks\": 0\n  },\n  {\n    \"prior\": 2,\n    \"current\": 2,\n    \"matched\": 2,\n    \"added\": 0,\n    \"reviewRows\": 0,\n    \"protectedConflicts\": 0,\n    \"increases\": 0,\n    \"decreases\": 0,\n    \"currencyChanges\": 0,\n    \"stockouts\": 0,\n    \"restocks\": 1\n  },\n  {\n    \"prior\": 2,\n    \"current\": 2,\n    \"matched\": 2,\n    \"added\": 0,\n    \"reviewRows\": 0,\n    \"protectedConflicts\": 0,\n    \"increases\": 0,\n    \"decreases\": 0,\n    \"currencyChanges\": 0,\n    \"stockouts\": 0,\n    \"restocks\": 0\n  }\n].map(json => ({json}));"
+      },
+      "name": "Synthetic OUTPUT",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        245,
+        0
+      ],
+      "id": "code1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node, Run Once for All Items, after authenticated OUTPUT retrieval.\nreturn $input.all().map(({json:r})=>{\n const keys=['matched','added','reviewRows','protectedConflicts','stockouts','restocks','increases','currencyChanges'];\n if(!keys.every(k=>Number.isSafeInteger(r[k]) && r[k]>=0)) throw Error('Expected catalog-enabled OUTPUT');\n const route=r.reviewRows||r.protectedConflicts||r.currencyChanges?'review':r.stockouts||r.increases?'purchasing':r.restocks?'replenishment':'archive';\n return {json:{route,...Object.fromEntries(keys.map(k=>[k,r[k]]))}};\n});\n"
+      },
+      "name": "Route counts only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        0
+      ],
+      "id": "code2"
+    },
+    {
+      "id": "guide",
+      "name": "Read first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -270
+      ],
+      "parameters": {
+        "width": 675,
+        "height": 230,
+        "content": "## Test four catalog decisions offline\nClick Execute Workflow and open Route counts only. Expect review, purchasing, replenishment and archive in that order. No credentials, paid calls or notifications. Replace Synthetic OUTPUT only with validated catalog counts. Never connect automatic orders."
+      }
+    }
+  ],
+  "connections": {
+    "Manual demo": {
+      "main": [
+        [
+          {
+            "node": "Synthetic OUTPUT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic OUTPUT": {
+      "main": [
+        [
+          {
+            "node": "Route counts only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}
