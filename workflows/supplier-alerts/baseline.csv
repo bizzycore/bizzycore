@@ -1,0 +1,4 @@
+sku,price,currency,available,contractCost,buyerNote
+VALVE-007,24.50,USD,true,22.00,Contract through June
+CAP-042,9.20,USD,true,8.60,Check alternate source
+GASKET-014,4.75,USD,false,4.25,Review demand

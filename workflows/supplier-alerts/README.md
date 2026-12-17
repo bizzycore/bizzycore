@@ -1,6 +1,47 @@
-# Supplier price alerts and stockout routing for n8n and Make
+# Compare two supplier spreadsheets and route price and stock exceptions
 
-A supplier changes a price and switches currencies in the same export. A simple price alert sends a buyer the wrong comparison. This workflow sends that case to review first. It routes counts only, without forwarding item rows, names or negotiated prices.
+## Quick start · free, no sign-in
+
+1. Open [baseline.csv](baseline.csv) and [current.csv](current.csv). The supplier reordered three SKUs. Only the baseline holds buyer notes and negotiated costs.
+2. Download the [synthetic Excel result](example.xlsx) and compare **Master** with **Catalog alerts**. VALVE-007 keeps its $22.00 negotiated cost even though the supplier now quotes $25.75.
+3. Use the [manual n8n demo](n8n-stock-alerts.json) below to try the four routing outcomes independently. No supplier file or token is required for that demo.
+
+| SKU | Prior → current | Exception | Decision |
+|---|---|---|---|
+| VALVE-007 | $24.50 → $25.75 | 🟠 +$1.25 | Check the agreement |
+| CAP-042 | Available → unavailable | 🔴 Stockout | Check an alternate source |
+| GASKET-014 | Unavailable → available | 🟢 Restock | Review demand |
+
+The example workbook was generated with a local test engine. The [comparison client](compare.py) uses your own Apify account for real comparisons. The manual n8n JSON only demonstrates routing. Neither hosted import nor end-to-end paid execution has been certified.
+
+## Compare your files · optional paid run
+
+Use a private macOS or Linux account with Python 3.10+, openpyxl 3.1.5 and trusted UTF-8 CSV exports. Download compare.py and both CSV files into one directory. Preserve identifiers as text. Use price as a positive or zero decimal with up to two fractional digits, currency as a three-letter uppercase code and available as true or false. Avoid sensitive information. Export only authorized columns. Both snapshots, including protected notes, are sent to Apify if you opt in.
+
+Run these two local commands first. The first stores the baseline. The second stops at the authorization gate without uploading anything.
+
+```sh
+python3 compare.py vendor1 --seed baseline.csv
+python3 compare.py vendor1 --current current.csv
+```
+
+For composite identifiers add `--keys supplier,sku` to both commands. Set `--protect contractCost,buyerNote` to your baseline headers. The defaults match the sample. Include the same options on each invocation. Protect only internal columns. The incoming values for these columns are ignored.
+
+**Paid step** • Inspect the [Actor pricing](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=supplier_alerts) first. Supply APIFY_TOKEN from your own secret manager with scoped Actor and result access. Never paste it into a template, shared file or terminal command. Only if you consent to an Actor charge of up to $1 for this changed comparison, run
+
+```sh
+python3 compare.py vendor1 --current current.csv --allow-paid --total-usd 1
+```
+
+The budget counts reserved starts across the lifetime of this local profile, including failed or uncertain starts. It never resets monthly. Other machines, profiles, provider costs and direct runs are separate. Keep one profile per feed and preserve its state. Do not remove the state to retry. The software blocks duplicate snapshots, concurrent starts and new starts inside 24 hours.
+
+**Results** • A waiting response means run the same command with the identical file again to poll. The workbook lands in `~/.supplier-check/vendor1/report-RUNID.xlsx`. Route the JSON result by route, or send only its summary object to the n8n routing node. Deduplicate notifications by run ID. Review takes priority over purchasing, then replenishment. Successful clean results advance the baseline. A hold requires manual review. Stop automation and check the original run in Apify after any uncertain start, failed retrieval or price mismatch. Do not create a replacement run before reconciliation.
+
+**Optional schedule** • Disabled by default. After your own validation, use a private scheduler with a fixed working directory, atomic CSV replacement and an explicit total cap. Never replace an input while waiting. Stop at hold or error. No outward alerts are preconfigured. Run `python3 compare.py vendor1 --cleanup` daily for inactive profiles. Reports age out after seven days and baseline rows after fourteen on the next invocation. Retained hashes and run IDs guard against duplicates. Set Apify retention separately. An expired baseline requires deliberate reconciliation and a fresh seed. No automatic reset or silent renewal.
+
+**Troubleshooting** • Use unique, nonblank matching keys. Reject ambiguous rows before export. Use UTF-8 CSV, not native XLSX input for this client. A formula-like value is rejected, so export safe plain values. If the Actor configuration changes or access is denied, stop and inspect it instead of widening credentials.
+
+[Supplier price example](https://apify.com/bizzycore/keep-my-columns/examples/compare-supplier-price-lists-and-keep-negotiated-costs) · [Stockouts](https://apify.com/bizzycore/keep-my-columns/examples/detect-stockouts-and-restocks-from-two-inventory-snapshots) · [Invoice lines](https://apify.com/bizzycore/keep-my-columns/examples/compare-purchase-order-lines-with-invoice-exports)
 
 ## Run the synthetic demo
 
@@ -26,8 +67,3 @@ Use JSON > Parse JSON with one synthetic object from the sample node. Add a Rout
 
 Test each case without a live destination. In n8n, use a Switch on route instead. Never create purchase orders from counts.
 
-## Optional recurring comparison
-
-We maintain [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=supplier_alerts). The demo is free and works independently. The optional Actor is priced at $1 per completed workbook. Confirm pricing, platform allowances and storage costs before enabling runs. Try the [supplier price input](https://apify.com/bizzycore/keep-my-columns/examples/compare-supplier-price-lists-and-keep-negotiated-costs) or [stockout input](https://apify.com/bizzycore/keep-my-columns/examples/detect-stockouts-and-restocks-from-two-inventory-snapshots) to inspect the schema.
-
-Keep the approved baseline privately. Compare only new snapshots using stable keys and catalog alerts. Skip unchanged inputs. Use a customer-controlled schedule, scoped credentials in the platform secret store, a per-run cap and a monthly stop limit. Persist the run ID and poll it after interruption. Never resubmit an uncertain start. On success fetch the run’s OUTPUT record, deduplicate by run ID and pass only the eight validated counts to this router. Hold the baseline for review on exceptions. Limit execution logs and set deletion dates for snapshots, workbooks and run history separately. Disable the trigger to stop future runs.
