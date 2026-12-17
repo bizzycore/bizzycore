@@ -16,6 +16,10 @@ More recently, I've gotten hands-on with AI agents, automation, Codex, OpenClaw,
 
 A compact set of reusable agent workflows with clear inputs, guardrails, and output expectations. It includes practical skills for writing, OpenClaw operations, troubleshooting, research, and document-heavy work.
 
+### [Supplier comparison workflows](https://github.com/bizzycore/bizzycore/tree/main/workflows/supplier-alerts)
+
+I built these examples around a purchasing problem I know well. When the next price file arrives, which items need a second look? Try the sample exports and see how the workflow flags stockouts, price increases and currency changes while preserving negotiated costs in the workbook.
+
 ## Background
 
 I've built businesses, led enterprise deals, managed partnerships, and worked across fintech, payments, SaaS, and complex commercial operations. I use that experience to decide what an AI workflow should do, where it can fail, and whether it is useful outside a demo.
