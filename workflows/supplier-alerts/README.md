@@ -1,5 +1,20 @@
 # Compare two supplier spreadsheets and route price and stock exceptions
 
+## Which comparison should I use?
+
+**Stay with the free n8n workflow** for a quick check of price and availability changes. It runs where you host n8n. There is no Apify request. Hosting or execution limits may apply.
+
+**Use [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=workbook_example)** when a buyer needs an updated Excel file with manual decisions preserved. The listed charge is **$1 per completed workbook**, independent of row count within the Actor limits. Check your platform and storage terms before running. No subscription is required by this example.
+
+| Task | Free SKU workflow | Keep My Columns |
+|---|---|---|
+| Match records | One unique SKU | One or more identifiers, such as store plus SKU |
+| Input | Two arrays in n8n | Structured rows or supported CSV and XLSX uploads in Apify |
+| Buyer-maintained fields | Exception output only | Preserve selected fields on matching records |
+| Audit | Change events and route | Excel Master, Review and Changes tabs for the comparison |
+
+[Download the actual Apify test workbook](apify-synthetic.xlsx). This is an existing owner development run of the paid feature using synthetic data. No customer was billed. Both stores carry SKU 001. Check how the CA and US rows retain different notes in Master and compare old and incoming quantities in Changes. Review is empty because the composite keys matched. This file demonstrates one comparison, not permanent history. Retain your own approved workbooks for a longer audit trail.
+
 ## Quick start · free, no sign-in
 
 1. Open [baseline.csv](baseline.csv) and [current.csv](current.csv). The supplier reordered three SKUs. Only the baseline holds buyer notes and negotiated costs.
