@@ -85,6 +85,8 @@ Test each case without a live destination. In n8n, use a Switch on route instead
 
 ## Compare directly in n8n · free workflow
 
+[Download the annotated exception CSV tutorial](supplier-exception-tutorial.json). It adds a sorted, downloadable report to the free SKU comparison. Run manually with the synthetic inputs first. The workflow makes no external requests. Local comparison and prioritization were tested. Hosted CSV conversion is pending verification.
+
 [Download the SKU comparison JSON](supplier-monitor-n8n.json). This separate workflow compares two arrays inside n8n. Import into an empty workflow and execute manually. Replace the sample node with one input item containing prior and current arrays. Use unique sku strings, integer cents, three-letter currency and boolean available. No Apify account is needed for this version. It emits changed rows only and does not create a workbook. The sample yields two purchasing rows, one restock and one currency review. New and missing items go to review. The comparison code passed local tests. Hosted n8n execution is unverified.
 
 ## Check an invoice in Make
