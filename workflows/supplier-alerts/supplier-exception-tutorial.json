@@ -1,0 +1,165 @@
+{
+  "name": "Detect stockouts and price changes between supplier SKU exports",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "manual"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"prior\": [\n    {\n      \"sku\": \"VALVE-007\",\n      \"cents\": 2450,\n      \"available\": true,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"CAP-042\",\n      \"cents\": 920,\n      \"available\": true,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"GASKET-014\",\n      \"cents\": 475,\n      \"available\": false,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"BOLT\",\n      \"cents\": 250,\n      \"available\": true,\n      \"currency\": \"USD\"\n    }\n  ],\n  \"current\": [\n    {\n      \"sku\": \"GASKET-014\",\n      \"cents\": 475,\n      \"available\": true,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"CAP-042\",\n      \"cents\": 920,\n      \"available\": false,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"VALVE-007\",\n      \"cents\": 2575,\n      \"available\": true,\n      \"currency\": \"USD\"\n    },\n    {\n      \"sku\": \"BOLT\",\n      \"cents\": 200,\n      \"available\": true,\n      \"currency\": \"EUR\"\n    }\n  ]\n}}];"
+      },
+      "name": "Supply prior and current SKU arrays",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        245,
+        0
+      ],
+      "id": "code1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const {prior,current}= $input.first().json;\nfunction index(rows){\n if(!Array.isArray(rows)||!rows.length||rows.length>5000) throw Error('Expected 1–5000 rows per export');\n const map=new Map();\n for(const r of rows){\n  const key=r.sku;\n  if(typeof key!=='string'||!key.trim()||key.trim()!==key||map.has(key)) throw Error('Blank or duplicate sku. Review exports.');\n  if(!Number.isSafeInteger(r.cents)||r.cents<0||typeof r.available!=='boolean'||!/^[A-Z]{3}$/.test(r.currency))throw Error('Use integer cents, ISO currency and boolean availability');\n  map.set(key,r);\n }\n return map;\n}\nconst old=index(prior),latest=index(current),out=[];\nfor(const sku of new Set([...old.keys(),...latest.keys()])){\n const a=old.get(sku),b=latest.get(sku),events=[];\n if(!a) events.push('new');\n else if(!b)events.push('missing');\n else {\n  if(a.currency!==b.currency)events.push('currency');\n  else if(a.cents!==b.cents)events.push(a.cents<b.cents?'increase':'decrease');\n  if(a.available!==b.available)events.push(b.available?'restock':'stockout');\n }\n const route=events.some(e=>['new','missing','currency'].includes(e))?'review':events.some(e=>['increase','stockout'].includes(e))?'purchasing':events.includes('restock')?'replenishment':'archive';\n if(events.length)out.push({json:{sku,route,events,deltaCents:a&&b&&a.currency===b.currency?b.cents-a.cents:null}});\n}\nreturn out.length?out:[{json:{route:'archive',events:[]}}];\n"
+      },
+      "name": "Compare by SKU and route exceptions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        0
+      ],
+      "id": "code2"
+    },
+    {
+      "id": "guide",
+      "name": "Read first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -110,
+        -380
+      ],
+      "parameters": {
+        "width": 505,
+        "height": 304,
+        "content": "## 1 · Run the example\nSelect Execute workflow. Inspect the second node for two snapshots with reordered SKUs. Each row needs a unique sku string, integer cents, a three-letter currency and boolean available.\n\nFor your own data, replace the sample node with one item containing prior and current arrays. Do not expose private notes. No network access or credentials required."
+      }
+    },
+    {
+      "id": "Check exceptions",
+      "name": "Check exceptions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        425,
+        -380
+      ],
+      "parameters": {
+        "width": 505,
+        "height": 304,
+        "content": "## 2 · Check decisions\nInspect the SKU comparison before exporting. VALVE-007 rises by 125 cents. CAP-042 sells out. GASKET-014 returns. BOLT changes currency, so no price delta is reported.\n\nTry setting current equal to prior for the archive case. Duplicate or blank SKUs stop execution. A missing SKU needs review, not a stockout alert."
+      }
+    },
+    {
+      "id": "Download report",
+      "name": "Download report",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        965,
+        -380
+      ],
+      "parameters": {
+        "width": 505,
+        "height": 304,
+        "content": "## 3 · Download the exception report\nOpen the final node and download the binary file. The example has four affected items, sorted by review priority. A clean run produces one archive row.\n\nFor automated routing, branch from the comparison node with a Switch on route. Only link approved destinations. This tutorial places no orders and sends no messages."
+      }
+    },
+    {
+      "id": "priority",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Prioritize exceptions and keep CSV fields safe",
+      "position": [
+        790,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const priority=['review','purchasing','replenishment','archive'];\nreturn $input.all().map(({json:r})=>{\n const sku=r.sku??'';\n if(/[\\u0000-\\u001f]/.test(sku)||/^[=+@-]/.test(sku))throw Error('Inspect unsafe SKU before CSV export');\n return {json:{priority:priority.indexOf(r.route)+1,route:r.route,sku,events:r.events.join(' / ')||'no changes',deltaCents:r.deltaCents??''}};\n}).sort((a,b)=>a.json.priority-b.json.priority);"
+      }
+    },
+    {
+      "id": "file",
+      "name": "Download supplier exceptions CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1110,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "options": {
+          "fileName": "supplier-exceptions.csv",
+          "headerRow": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual demo": {
+      "main": [
+        [
+          {
+            "node": "Supply prior and current SKU arrays",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supply prior and current SKU arrays": {
+      "main": [
+        [
+          {
+            "node": "Compare by SKU and route exceptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare by SKU and route exceptions": {
+      "main": [
+        [
+          {
+            "node": "Prioritize exceptions and keep CSV fields safe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioritize exceptions and keep CSV fields safe": {
+      "main": [
+        [
+          {
+            "node": "Download supplier exceptions CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}
