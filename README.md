@@ -18,7 +18,9 @@ A compact set of reusable agent workflows with clear inputs, guardrails, and out
 
 ### [Supplier comparison workflows](https://github.com/bizzycore/bizzycore/tree/main/workflows/supplier-alerts)
 
-I built these examples around a purchasing problem I know well. When the next price file arrives, which items need a second look? Try the sample exports and see how the workflow flags stockouts, price increases and currency changes while preserving negotiated costs in the workbook.
+I built these examples around a purchasing problem I know well. When the next price file arrives, which items need a second look? [Compare two supplier price lists in your browser](https://sites.google.com/view/bizzycore-buyer-tools/compare-supplier-price-lists?utm_source=github&utm_medium=profile&utm_campaign=supplier_comparison) with sample data or your own CSV files. No sign-in or file upload required.
+
+Try the sample exports and see how the workflow flags stockouts, price increases and currency changes while preserving negotiated costs in the workbook.
 
 ## Background
 
