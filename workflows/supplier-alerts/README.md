@@ -33,7 +33,7 @@
 ## Quick start · free, no sign-in
 
 1. Open [baseline.csv](baseline.csv) and [current.csv](current.csv). The supplier reordered three SKUs. Only the baseline holds buyer notes and negotiated costs.
-2. Download the [synthetic Excel result](example.xlsx) and compare **Master** with **Catalog alerts**. VALVE-007 keeps its $22.00 negotiated cost even though the supplier now quotes $25.75.
+2. Download the [synthetic discrepancy CSV](supplier-price-exceptions.csv) or the [synthetic Excel result](example.xlsx) and compare **Master** with **Catalog alerts**. VALVE-007 keeps its $22.00 negotiated cost even though the supplier now quotes $25.75.
 3. Use the [manual n8n demo](n8n-stock-alerts.json) below to try the four routing outcomes independently. No supplier file or token is required for that demo.
 
 | SKU | Prior → current | Exception | Decision |
