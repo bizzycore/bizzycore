@@ -2,6 +2,9 @@
 
 ## Try three free examples
 
+[Open the live supplier comparison](https://sites.google.com/view/bizzycore-buyer-tools/compare-supplier-price-lists?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools), or use the [wholesale margin](https://sites.google.com/view/bizzycore-buyer-tools/wholesale-profit-margin-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) and [reorder point](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) calculators in your browser. Enter sample values immediately or compare two local CSV files without uploading them.
+
+
 [Download the interactive demo](https://raw.githubusercontent.com/bizzycore/bizzycore/main/workflows/supplier-alerts/working-examples.html) and open the saved HTML file in a browser. The inputs are synthetic. Both calculators and the CSV download run on your device without an account or upload.
 
 | Try it | What to check |
