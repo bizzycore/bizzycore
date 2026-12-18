@@ -118,3 +118,13 @@ Customers already using [Apify MCP](https://docs.apify.com/mcp) can limit Actor 
 - **Compare alternate suppliers.** After a stockout, compare quoted costs and terms across vendors before choosing a replacement. See the [Supplier Bid Comparison Toolkit ($49)](https://carpenterchris0.gumroad.com/l/supplier-bid-comparison?utm_source=github&utm_medium=workflow&utm_campaign=stockout_to_bid_comparison), also a separate Revenue Studio purchase.
 
 The free workflow remains available above. These workbooks are optional and have separate checkouts.
+
+## Free daily supplier intelligence preview
+
+[Download the inactive workflow](supplier-intelligence-n8n.json) and import it into your n8n instance. Start with **Run synthetic catalog demo** and download the CSV from the final report node. It demonstrates a price increase, margin erosion, stockout, restock, a currency change, discontinued and missing items, and a new SKU. A duplicate or incomplete file goes to review without replacing the prior baseline.
+
+For a daily supplier feed, configure an authorized direct HTTPS CSV or XLSX, choose the column mapping, and set your thresholds. The first production run seeds a baseline. Later runs compare the last accepted snapshot, skip identical data, and build an exception CSV. Keep one workflow per supplier and keep runs serial. Email and Slack are off unless you supply credentials and enable the corresponding node.
+
+The comparison code, retry and suppression conditions, and synthetic CSV/XLSX fixtures were validated locally. It has been submitted for n8n review. Hosted production execution remains to be verified on a configured n8n instance.
+
+**Optional paid upgrade from BizzyCore.** [Keep My Columns](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=supplier_intelligence&utm_content=keep_my_columns) produces a separate Excel workbook that preserves selected buyer-maintained columns on matching IDs. Apify lists it at $1 per completed workbook. The free workflow does not call Apify.
