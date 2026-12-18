@@ -1,5 +1,17 @@
 # Compare two supplier spreadsheets and route price and stock exceptions
 
+## Try three free examples
+
+[Download the interactive demo](https://raw.githubusercontent.com/bizzycore/bizzycore/main/workflows/supplier-alerts/working-examples.html) and open the saved HTML file in a browser. The inputs are synthetic. Both calculators and the CSV download run on your device without an account or upload.
+
+| Try it | What to check |
+|---|---|
+| Supplier discrepancy report | A supplier quote rises from $24.50 to $25.75 while the negotiated cost stays $22.00. Download the three-row exception CSV from the demo, or inspect the before-and-after files below. |
+| Wholesale quote contribution | A $24,000 example order yields $2,711.77 after goods cost, freight, commission and simple financing. Change the payment window to see its effect. |
+| Minimum order and case rounding | Demand for 290 units, a 500-unit minimum and a 24-unit case result in an order for 504 units. |
+
+[Keep My Columns](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=public_demo&utm_campaign=supplier_decisions&utm_content=readme_actor) · [Supplier Bid Comparison Toolkit](https://carpenterchris0.gumroad.com/l/supplier-bid-comparison?utm_source=github&utm_medium=public_demo&utm_campaign=supplier_decisions&utm_content=readme_bid) · [Wholesale Deal Calculator](https://carpenterchris0.gumroad.com/l/wholesale-deal-calculator?utm_source=github&utm_medium=public_demo&utm_campaign=supplier_decisions&utm_content=readme_margin) · [Inventory Reorder and MOQ Planner](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=public_demo&utm_campaign=supplier_decisions&utm_content=readme_reorder)
+
 ## Which comparison should I use?
 
 **Stay with the free n8n workflow** for a quick check of price and availability changes. It runs where you host n8n. There is no Apify request. Hosting or execution limits may apply.
