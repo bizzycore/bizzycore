@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier and wholesale examples | BizzyCore</title>
+<meta name="description" content="Try three synthetic examples for supplier comparisons, wholesale margins and minimum orders. No account or uploads.">
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b2a; background: #eef3f0; }
+  body { margin: 0; }
+  main { width: min(100% - 2rem, 58rem); margin: 2rem auto 4rem; }
+  header, section { padding: clamp(1rem, 4vw, 2rem); }
+  header { color: #f4fbf5; background: #12392f; border-radius: 16px; }
+  header p { max-width: 46rem; }
+  h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: .25rem 0 1rem; }
+  h2 { margin: 0 0 .5rem; line-height: 1.2; }
+  p { margin: .75rem 0; line-height: 1.5; }
+  .brand { letter-spacing: .08em; color: #baeacc; font-weight: 700; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1rem; }
+  nav a { color: #e0f9e7; }
+  a { color: #075a41; text-underline-offset: .15em; }
+  section { margin-top: 1rem; background: #fff; border: 1px solid #cddbd2; border-radius: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: .55rem 0; }
+  th, td { padding: .65rem .5rem; text-align: left; border-bottom: 1px solid #e0e8e1; }
+  caption { text-align: left; font-weight: 650; }
+  .scroller { overflow: auto; margin-block: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .9rem; margin: 1rem 0; }
+  label { display: block; font-weight: 600; }
+  input { display: block; width: 100%; box-sizing: border-box; margin-top: .35rem; border: 1px solid #849b90; border-radius: 6px; padding: .6rem; font: inherit; }
+  button { font: inherit; font-weight: 650; color: #153a30; background: #e4f3e9; border: 1px solid #7ba38d; border-radius: 7px; padding: .65rem .9rem; cursor: pointer; }
+  :focus-visible { outline: 3px solid #1d7b50; outline-offset: 3px; }
+  output { display: block; min-height: 1.45rem; padding: .8rem 1rem; background: #e8f2ec; border-radius: 7px; font-weight: 650; margin-block: .8rem; }
+  .resources { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; align-items: center; }
+  .note { color: #435a50; }
+  @media (max-width: 380px) { main { width: calc(100% - 1rem); margin-block-start: .6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">BizzyCore</p>
+    <h1>Supplier and wholesale examples</h1>
+    <p>Compare supplier price changes, test a quote’s contribution, and round an order up to the supplier’s minimum. These examples use synthetic data, run locally, and take no uploads.</p>
+    <nav aria-label="Examples">
+      <a href="#supplier">Supplier comparison</a>
+      <a href="#wholesale">Wholesale margin</a>
+      <a href="#reorder">Reorder quantity</a>
+    </nav>
+  </header>
+  <section id="supplier" aria-labelledby="supplier-title">
+    <h2 id="supplier-title">Supplier discrepancy report</h2>
+    <p>Match by SKU before comparing costs. A new supplier quote and your negotiated cost belong in separate columns.</p>
+    <div class="scroller" tabindex="0" role="region" aria-label="Scrollable supplier comparison">
+      <table>
+        <caption>Three synthetic SKUs</caption>
+        <thead><tr><th scope="col">SKU</th><th scope="col">Prior quote</th><th scope="col">New quote</th><th scope="col">Negotiated cost</th><th scope="col">Review</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">VALVE-007</th><td>$24.50</td><td>$25.75</td><td>$22.00</td><td>Price rises $1.25</td></tr>
+          <tr><th scope="row">CAP-042</th><td>$4.40</td><td>$4.40</td><td>$4.10</td><td>Stockout</td></tr>
+          <tr><th scope="row">GASKET-014</th><td>$2.15</td><td>$2.15</td><td>$1.98</td><td>Back in stock</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="resources">
+      <button id="download" type="button">Download sample report CSV</button>
+      <a href="https://apify.com/bizzycore/keep-my-columns/examples/compare-supplier-price-lists-and-keep-negotiated-costs?utm_source=github&amp;utm_medium=public_demo&amp;utm_campaign=supplier_decisions&amp;utm_content=supplier_discrepancy">Keep My Columns on Apify</a>
+      <a href="https://carpenterchris0.gumroad.com/l/supplier-bid-comparison?utm_source=github&amp;utm_medium=public_demo&amp;utm_campaign=supplier_decisions&amp;utm_content=bid_comparison">Supplier Bid Comparison Toolkit</a>
+    </div>
+    <p class="note">The Actor’s paid run can preserve selected columns in an updated workbook. The separate bid toolkit compares quotes, freight, minimums and terms.</p>
+  </section>
+  <section id="wholesale" aria-labelledby="wholesale-title">
+    <h2 id="wholesale-title">Wholesale quote contribution</h2>
+    <p>See what freight, commission and a longer collection window do to one example quote.</p>
+    <form id="quote">
+      <div class="grid">
+        <label>Sale amount (USD)<input name="sale" type="number" min="1" max="10000000" step=".01" value="24000" required></label>
+        <label>Landed goods cost (USD)<input name="landed" type="number" min="0" max="10000000" step=".01" value="19216" required></label>
+        <label>Freight and handling (USD)<input name="freight" type="number" min="0" max="10000000" step=".01" value="670" required></label>
+        <label>Sales commission (USD)<input name="commission" type="number" min="0" max="10000000" step=".01" value="960" required></label>
+        <label>Days financed<input name="days" type="number" min="0" max="365" step="1" value="70" required></label>
+        <label>Annual funding rate (%)<input name="rate" type="number" min="0" max="100" step=".01" value="12" required></label>
+      </div>
+      <button type="submit">Recalculate contribution</button>
+    </form>
+    <output id="quote-result" form="quote" aria-live="polite">$2,711.77 contribution · 11.30% margin · $442.23 estimated interest</output>
+    <p class="note">This example finances landed cost only, using simple interest over 365 days. The workbook supports more quote and payment assumptions.</p>
+    <a href="https://carpenterchris0.gumroad.com/l/wholesale-deal-calculator?utm_source=github&amp;utm_medium=public_demo&amp;utm_campaign=supplier_decisions&amp;utm_content=wholesale_margin">Wholesale Deal Calculator</a>
+  </section>
+  <section id="reorder" aria-labelledby="reorder-title">
+    <h2 id="reorder-title">Minimum order and case rounding</h2>
+    <p>Calculate the order size when a supplier minimum and case quantity both apply.</p>
+    <form id="order">
+      <div class="grid">
+        <label>Units needed<input name="needed" type="number" min="1" max="1000000" value="290" required></label>
+        <label>Supplier minimum (units)<input name="minimum" type="number" min="0" max="1000000" value="500" required></label>
+        <label>Units per case<input name="caseSize" type="number" min="1" max="100000" value="24" required></label>
+      </div>
+      <button type="submit">Recalculate order</button>
+    </form>
+    <output id="order-result" form="order" aria-live="polite">504 units · 21 cases · 214 units above need</output>
+    <p class="note">The paid planner also accounts for demand, lead time, safety stock, and incoming orders.</p>
+    <a href="https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&amp;utm_medium=public_demo&amp;utm_campaign=supplier_decisions&amp;utm_content=reorder_qty">Inventory Reorder and MOQ Planner</a>
+  </section>
+</main>
+<script>
+  "use strict";
+  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const integer = new Intl.NumberFormat("en-US");
+  function costInCents(amount) {
+    return Math.round(amount * 100);
+  }
+  function quoteResult(sale, landed, freight, commission, days, rate) {
+    const landedCents = costInCents(landed);
+    const interest = Math.round(landedCents * days * rate / 36500);
+    const contribution = costInCents(sale) - landedCents - costInCents(freight) - costInCents(commission) - interest;
+    return { interest, contribution, margin: contribution / costInCents(sale) * 100 };
+  }
+  function orderResult(needed, minimum, caseSize) {
+    const cases = Math.ceil(Math.max(needed, minimum) / caseSize);
+    const units = cases * caseSize;
+    return { units, cases, surplus: units - needed };
+  }
+  function values(form, names) {
+    return names.map(name => form.elements.namedItem(name).valueAsNumber);
+  }
+  document.getElementById("quote").addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const result = quoteResult(...values(form, ["sale", "landed", "freight", "commission", "days", "rate"]));
+    document.getElementById("quote-result").textContent = [
+      usd.format(result.contribution / 100) + " contribution",
+      result.margin.toFixed(2) + "% margin",
+      usd.format(result.interest / 100) + " estimated interest"
+    ].join(" · ");
+  });
+  document.getElementById("order").addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const result = orderResult(...values(form, ["needed", "minimum", "caseSize"]));
+    document.getElementById("order-result").textContent = [
+      integer.format(result.units) + " units",
+      integer.format(result.cases) + (result.cases === 1 ? " case" : " cases"),
+      integer.format(result.surplus) + " units above need"
+    ].join(" · ");
+  });
+  document.getElementById("download").addEventListener("click", () => {
+    const rows = [
+      "sku,prior_quote_usd,current_quote_usd,negotiated_cost_usd,review\r\n",
+      "VALVE-007,24.50,25.75,22.00,price_increase\r\n",
+      "CAP-042,4.40,4.40,4.10,stockout\r\n",
+      "GASKET-014,2.15,2.15,1.98,restock\r\n"
+    ];
+    const url = URL.createObjectURL(new Blob(rows, { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "synthetic-supplier-discrepancy-report.csv";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 250);
+  });
+</script>
+</body>
+</html>
