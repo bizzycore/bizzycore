@@ -1,0 +1,5 @@
+﻿priority,route,sku,events,deltaCents
+1,review,BOLT,currency,
+2,purchasing,VALVE-007,increase,125
+2,purchasing,CAP-042,stockout,0
+3,replenishment,GASKET-014,restock,0
