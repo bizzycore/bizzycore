@@ -108,7 +108,20 @@ Test each case without a live destination. In n8n, use a Switch on route instead
 
 ## Check an invoice in Make
 
-[Download the Make blueprint](invoice-make.json). Import into an empty scenario and leave scheduling off. Edit the first Tools module to supply a matched PO line, quantity, unit cost in cents, invoice amount in cents and tolerance. For the synthetic example 50 × 1,250 cents is 62,500 cents. The invoice has only 6,425 cents, a difference of −56,075 cents. The expected decision is REVIEW. This catches a possible quantity error in either direction. Use the same currency and tax treatment. The test completed in Make. Each scenario execution uses Make credits. No external orders or payments are created.
+[Download the Make blueprint](invoice-make.json) and import it into an empty scenario. Leave scheduling off. The blueprint compares one invoice line with the corresponding purchase order line. Use whole units, integer cents, one currency and the same tax basis on both sides.
+
+1. Open the first Tools module. Enter the purchase order line ID, ordered quantity, agreed unit cost, invoice line total and tolerance.
+2. Select **Run once**, then open the last Tools module. Read `difference_cents` and `decision`. A positive difference means the invoice is higher. A negative difference means it is lower.
+3. Check any **REVIEW** result against the source lines before posting the invoice. The blueprint uses Make credits and needs no credentials. It creates no orders or payments.
+
+For the supplied 50 units at 1,250 cents, the expected total is **62,500 cents**. A 50-cent tolerance works like this.
+
+| Invoice total | Signed difference | Result |
+|---:|---:|---|
+| 6,425¢ | −56,075¢ | REVIEW |
+| 62,450¢ | −50¢ | WITHIN TOLERANCE |
+| 62,550¢ | +50¢ | WITHIN TOLERANCE |
+| 62,551¢ | +51¢ | REVIEW |
 
 ## Optional MCP access
 
