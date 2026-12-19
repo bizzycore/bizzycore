@@ -2,7 +2,7 @@
 
 ## Try three free examples
 
-[Open the live supplier comparison](https://sites.google.com/view/bizzycore-buyer-tools/compare-supplier-price-lists?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools), or use the [wholesale margin](https://sites.google.com/view/bizzycore-buyer-tools/wholesale-profit-margin-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) and [reorder point](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) calculators in your browser. Enter sample values immediately or compare two local CSV files without uploading them.
+[Open the live supplier comparison](https://sites.google.com/view/bizzycore-buyer-tools/compare-supplier-price-lists?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools), or use the [wholesale margin](https://sites.google.com/view/bizzycore-buyer-tools/wholesale-profit-margin-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) and [reorder point](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) calculators in your browser. Enter sample values immediately or compare two local CSV files without uploading them. For a scheduled n8n feed, [preview the sample exception report](#free-daily-supplier-intelligence-preview) before importing the workflow.
 
 
 To use the interactive demo offline, right-click [this HTML file](https://raw.githubusercontent.com/bizzycore/bizzycore/main/workflows/supplier-alerts/working-examples.html), choose **Save link as**, and open the saved file in a browser. The inputs are synthetic. Both calculators and the CSV download run on your device without an account or upload.
@@ -165,6 +165,8 @@ A restock alert says GASKET-014 is available again. Before placing an order, che
 Enter those values in the [free reorder-point calculator](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=free_calculator). A 14-unit gap below the threshold is a reason to review the order, not an order quantity. Check the updated delivery date and the supplier's minimum, case size and freight before committing. To compare three order quantities and their budget impact, see the existing [Inventory Reorder and MOQ Planner ($39)](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=excel_planner).
 
 ## Free daily supplier intelligence preview
+
+[Open the eight-row synthetic report](supplier-intelligence-example.csv) to see the decisions the workflow surfaces. VALVE-007 rose $1.25 per unit and lost 3.21 margin points in the sample. SEAL-008 went to review because the quote changed from a unit to a case. This CSV came from the workflow's manual demo in n8n 2.50.16.
 
 [Download the inactive workflow](supplier-intelligence-n8n.json) and import it into your n8n instance. Start with **Run synthetic catalog demo** and download the CSV from the final report node. It demonstrates a price increase, margin erosion, stockout, restock, a currency change, discontinued and missing items, and a new SKU. When a file has a duplicate SKU, the report names the first and repeated data records. Ambiguous headers and incomplete files go to review without replacing the prior baseline.
 
