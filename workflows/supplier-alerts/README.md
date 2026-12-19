@@ -139,6 +139,17 @@ Customers already using [Apify MCP](https://docs.apify.com/mcp) can limit Actor 
 
 The free workflow remains available above. These workbooks are optional and have separate checkouts.
 
+### Worked example · a late purchase order changes the reorder decision
+
+A restock alert says GASKET-014 is available again. Before placing an order, check whether the 40 units already on order will arrive in time. With 12 units of daily demand, seven days of supplier lead time and 24 units of safety stock, the reorder point is **108 units**. Start with 112 units on hand and 18 committed.
+
+| Confirmed inbound in time | Inventory position | Calculator result |
+|---:|---:|---|
+| 40 units | 134 units | Above reorder point |
+| 0 units | 94 units | Review reorder now |
+
+Enter those values in the [free reorder-point calculator](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=free_calculator). A 14-unit gap below the threshold is a reason to review the order, not an order quantity. Check the updated delivery date and the supplier's minimum, case size and freight before committing. To compare three order quantities and their budget impact, see the existing [Inventory Reorder and MOQ Planner ($39)](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=excel_planner).
+
 ## Free daily supplier intelligence preview
 
 [Download the inactive workflow](supplier-intelligence-n8n.json) and import it into your n8n instance. Start with **Run synthetic catalog demo** and download the CSV from the final report node. It demonstrates a price increase, margin erosion, stockout, restock, a currency change, discontinued and missing items, and a new SKU. A duplicate or incomplete file goes to review without replacing the prior baseline.
