@@ -1,0 +1,9 @@
+﻿supplier,run_status,priority,sku,exceptions,old_currency,new_currency,old_cost,new_cost,unit_cost_change,price_change_pct,old_gross_margin_pct,new_gross_margin_pct,gross_margin_change_pp,recommendation,detail,old_units_per_cost,new_units_per_cost
+example-supplier,exceptions,review,BOLT-010,currency_changed,USD,EUR,6.10,6.10,,,,,,Verify currency and units. No price comparison was made.,,1,1
+example-supplier,exceptions,review,PACK-026,missing,USD,,3.20,,,,,,,Verify feed completeness before treating this SKU as discontinued.,Not in current file.,1,
+example-supplier,exceptions,review,SEAL-008,cost_basis_changed,USD,USD,2.20,26.40,,,,,,Verify the units per quoted price in both supplier files before ordering.,,1,12
+example-supplier,exceptions,urgent,CAP-042,stockout,USD,USD,4.40,4.40,0.00,0.00,37.14,37.14,0.00,Check open orders and verify alternatives with the supplier.,,1,1
+example-supplier,exceptions,urgent,CLAMP-021,discontinued,USD,USD,12.00,12.00,0.00,0.00,33.33,33.33,0.00,Verify discontinuation and qualify a substitute.,,1,1
+example-supplier,exceptions,purchasing,VALVE-007,margin_erosion | price_increase,USD,USD,24.50,25.75,1.25,5.10,37.18,33.97,-3.21,"Review contracted sell price, margin floor and alternative supply.",,1,1
+example-supplier,exceptions,replenishment,GASKET-014,restock | price_decrease,USD,USD,1.95,1.82,-0.13,-6.67,52.44,55.61,3.17,Recheck allocated stock and outstanding backorders.,,1,1
+example-supplier,exceptions,information,WASHER-044,new_sku,,USD,,1.50,,,,,,Confirm pack size and terms before adding this SKU to the catalog.,,,1
