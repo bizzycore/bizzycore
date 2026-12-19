@@ -34,6 +34,8 @@ To use the interactive demo offline, right-click [this HTML file](https://raw.gi
 
 [Open the prefilled supplier-price example on Apify](https://apify.com/bizzycore/keep-my-columns/examples/compare-supplier-price-lists-and-keep-negotiated-costs) to see the inputs for a separate example that preserves negotiated costs and buyer notes. The example page is public. Starting a run requires an Apify account. Check the **$1 per completed workbook** price before starting. A second run can incur a second charge.
 
+**Refresh a catalog when suppliers reuse part numbers.** If two suppliers both use part `012`, match on supplier plus part number and preserve the internal SKU separately. [Preview the existing vendor-catalog example](https://apify.com/bizzycore/keep-my-columns/examples/update-vendor-catalogs-and-preserve-internal-sku-mappings?utm_source=github&utm_medium=workflow&utm_campaign=catalog-refresh-vendor-sku). In a local synthetic test with 500 part numbers per supplier, the workbook matched 998 unambiguous records, added one new part without inheriting a mapping, and held five rows for review. Matching on part number alone produced zero matches. Start with an existing mapping. The Actor preserves it through a refresh. New mappings require buyer review. A completed hosted workbook costs $1.
+
 ## Quick start · free, no sign-in
 
 1. Open [baseline.csv](baseline.csv) and [current.csv](current.csv). The supplier reordered three SKUs. Only the baseline holds buyer notes and negotiated costs.
