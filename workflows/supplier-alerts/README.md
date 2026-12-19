@@ -143,6 +143,8 @@ The free workflow remains available above. These workbooks are optional and have
 
 [Download the inactive workflow](supplier-intelligence-n8n.json) and import it into your n8n instance. Start with **Run synthetic catalog demo** and download the CSV from the final report node. It demonstrates a price increase, margin erosion, stockout, restock, a currency change, discontinued and missing items, and a new SKU. A duplicate or incomplete file goes to review without replacing the prior baseline.
 
+**Test a partial supplier export.** In a copy of the inactive workflow, open **Load two sample files as rows**. In its final return statement, pass `currentRows: currentRows.slice(0, 2)` in place of the `currentRows` shorthand. Run **Run synthetic catalog demo** again. The comparison flags six of the eight prior SKUs as missing, reports `quarantined`, and produces a six-row review CSV. The example uses a 25% missing-SKU threshold and proposes no replacement baseline. For production, compare the source file with the supplier’s expected row count before accepting a large drop.
+
 For a daily supplier feed, configure an authorized direct HTTPS CSV or XLSX, choose the column mapping, and set your thresholds. The first production run seeds a baseline. Later runs compare the last accepted snapshot, skip identical data, and build an exception CSV. Keep one workflow per supplier and keep runs serial. Email and Slack are off unless you supply credentials and enable the corresponding node.
 
 The comparison code, retry and suppression conditions, and synthetic CSV/XLSX fixtures were validated locally. It has been submitted for n8n review. Hosted production execution remains to be verified on a configured n8n instance.
