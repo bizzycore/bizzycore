@@ -5,7 +5,7 @@
 [Open the live supplier comparison](https://sites.google.com/view/bizzycore-buyer-tools/compare-supplier-price-lists?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools), or use the [wholesale margin](https://sites.google.com/view/bizzycore-buyer-tools/wholesale-profit-margin-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) and [reorder point](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) calculators in your browser. Enter sample values immediately or compare two local CSV files without uploading them.
 
 
-[Download the interactive demo](https://raw.githubusercontent.com/bizzycore/bizzycore/main/workflows/supplier-alerts/working-examples.html) and open the saved HTML file in a browser. The inputs are synthetic. Both calculators and the CSV download run on your device without an account or upload.
+To use the interactive demo offline, right-click [this HTML file](https://raw.githubusercontent.com/bizzycore/bizzycore/main/workflows/supplier-alerts/working-examples.html), choose **Save link as**, and open the saved file in a browser. The inputs are synthetic. Both calculators and the CSV download run on your device without an account or upload.
 
 | Try it | What to check |
 |---|---|
@@ -37,7 +37,7 @@
 ## Quick start · free, no sign-in
 
 1. Open [baseline.csv](baseline.csv) and [current.csv](current.csv). The supplier reordered three SKUs. Only the baseline holds buyer notes and negotiated costs.
-2. Download the [synthetic discrepancy CSV](supplier-price-exceptions.csv) or the [synthetic Excel result](example.xlsx) and compare **Master** with **Catalog alerts**. VALVE-007 keeps its $22.00 negotiated cost even though the supplier now quotes $25.75.
+2. Open the [Excel result for these snapshots](example.xlsx) and compare **Master** with **Catalog alerts**. VALVE-007 keeps its $22.00 negotiated cost even though the supplier now quotes $25.75. The [standalone CSV example](supplier-price-exceptions.csv) uses a separate browser fixture that shows how additions and missing SKUs are reported.
 3. Use the [manual n8n demo](n8n-stock-alerts.json) below to try the four routing outcomes independently. No supplier file or token is required for that demo.
 
 | SKU | Prior → current | Exception | Decision |
@@ -135,6 +135,7 @@ Customers already using [Apify MCP](https://docs.apify.com/mcp) can limit Actor 
 
 - **Check a wholesale quote.** After a supplier raises prices, rerun landed cost, gross margin and cash tied up by payment terms before you accept the quote. The [Wholesale Deal Calculator ($39)](https://carpenterchris0.gumroad.com/l/wholesale-deal-calculator?utm_source=github&utm_medium=workflow&utm_campaign=supplier_cost_to_margin) is a separate Revenue Studio purchase.
 - **Compare alternate suppliers.** After a stockout, compare quoted costs and terms across vendors before choosing a replacement. See the [Supplier Bid Comparison Toolkit ($49)](https://carpenterchris0.gumroad.com/l/supplier-bid-comparison?utm_source=github&utm_medium=workflow&utm_campaign=stockout_to_bid_comparison), also a separate Revenue Studio purchase.
+- **Decide whether to reorder after a restock.** When GASKET-014 becomes available again, check demand, lead time and stock on hand in the [free reorder-point calculator](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=restock_to_reorder). For a saved Excel plan that also tracks inbound stock and supplier minimums, use the separate [Inventory Reorder and MOQ Planner ($39)](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=workflow&utm_campaign=restock_to_reorder).
 
 The free workflow remains available above. These workbooks are optional and have separate checkouts.
 
