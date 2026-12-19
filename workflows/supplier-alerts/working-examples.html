@@ -88,10 +88,10 @@
   </section>
   <section id="reorder" aria-labelledby="reorder-title">
     <h2 id="reorder-title">Minimum order and case rounding</h2>
-    <p>Calculate the order size when a supplier minimum and case quantity both apply.</p>
+    <p>Calculate the order size when a supplier minimum and case quantity both apply. Enter zero if existing stock and incoming orders cover the need.</p>
     <form id="order">
       <div class="grid">
-        <label>Units needed<input name="needed" type="number" min="1" max="1000000" value="290" required></label>
+        <label>Net units needed<input name="needed" type="number" min="0" max="1000000" step="1" value="290" required></label>
         <label>Supplier minimum (units)<input name="minimum" type="number" min="0" max="1000000" value="500" required></label>
         <label>Units per case<input name="caseSize" type="number" min="1" max="100000" value="24" required></label>
       </div>
@@ -116,6 +116,7 @@
     return { interest, contribution, margin: contribution / costInCents(sale) * 100 };
   }
   function orderResult(needed, minimum, caseSize) {
+    if (needed === 0) return { units: 0, cases: 0, surplus: 0 };
     const cases = Math.ceil(Math.max(needed, minimum) / caseSize);
     const units = cases * caseSize;
     return { units, cases, surplus: units - needed };
@@ -139,7 +140,7 @@
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
     const result = orderResult(...values(form, ["needed", "minimum", "caseSize"]));
-    document.getElementById("order-result").textContent = [
+    document.getElementById("order-result").textContent = result.units === 0 ? "No order needed · 0 cases" : [
       integer.format(result.units) + " units",
       integer.format(result.cases) + (result.cases === 1 ? " case" : " cases"),
       integer.format(result.surplus) + " units above need"
