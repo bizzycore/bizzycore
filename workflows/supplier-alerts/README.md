@@ -36,6 +36,18 @@ To use the interactive demo offline, right-click [this HTML file](https://raw.gi
 
 **Refresh a catalog when suppliers reuse part numbers.** If two suppliers both use part `012`, match on supplier plus part number and preserve the internal SKU separately. [Preview the existing vendor-catalog example](https://apify.com/bizzycore/keep-my-columns/examples/update-vendor-catalogs-and-preserve-internal-sku-mappings?utm_source=github&utm_medium=workflow&utm_campaign=catalog-refresh-vendor-sku). In a local synthetic test with 500 part numbers per supplier, the workbook matched 998 unambiguous records, added one new part without inheriting a mapping, and held five rows for review. Matching on part number alone produced zero matches. Start with an existing mapping. The Actor preserves it through a refresh. New mappings require buyer review. A completed hosted workbook costs $1.
 
+
+### Find a conflicting quote in the original records
+
+Use the **Review** tab when the same supplier and SKU appear twice. In this synthetic example, North’s current export lists `00123` at $4.85 and $5.15. Both quotes and the prior $4.75 quote appear in **Review**. Look at **Snapshot** to choose the file and **Record** for its one-based data record. In a CSV with one header line and no multiline fields, current records 1 and 3 are file lines 2 and 4.
+
+| Supplier SKU | Result |
+|---|---|
+| `00123` | Held out of **Master** until you resolve the conflicting supplier quotes. |
+| `123` | Kept separate. Its quote updates to $9.25 and its buyer SKU `B-016` is preserved. |
+
+Import or export identifiers as text so the leading zeros survive. Resolve the conflict against the supplier’s quote before using a price on a purchase order. This example was verified locally with synthetic inputs.
+
 ## Quick start · free, no sign-in
 
 1. Open [baseline.csv](baseline.csv) and [current.csv](current.csv). The supplier reordered three SKUs. Only the baseline holds buyer notes and negotiated costs.
