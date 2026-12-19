@@ -28,7 +28,9 @@
 | Buyer-maintained fields | Exception output only | Preserve selected fields on matching records |
 | Audit | Change events and route | Excel Master, Review and Changes tabs for the comparison |
 
-[Download the actual Apify test workbook](apify-synthetic.xlsx). This is an existing owner development run of the paid feature using synthetic data. No customer was billed. Both stores carry SKU 001. Check how the CA and US rows retain different notes in Master and compare old and incoming quantities in Changes. Review is empty because the composite keys matched. This file demonstrates one comparison, not permanent history. Retain your own approved workbooks for a longer audit trail.
+[Inspect a completed Excel example](apify-synthetic.xlsx) without an account. In **Master**, CA and US both carry SKU `001`. Each row keeps its own note while the quantities update from 2 to 9 and from 8 to 4. **Changes** records which value was used. **Review** has only its headers because both records matched on store and SKU. Save your approved workbooks if you need a longer audit history.
+
+[Open the prefilled supplier-price example on Apify](https://apify.com/bizzycore/keep-my-columns/examples/compare-supplier-price-lists-and-keep-negotiated-costs) to see the inputs for a separate example that preserves negotiated costs and buyer notes. The example page is public. Starting a run requires an Apify account. Check the **$1 per completed workbook** price before starting. A second run can incur a second charge.
 
 ## Quick start · free, no sign-in
 
