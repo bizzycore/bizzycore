@@ -50,6 +50,8 @@ Use the **Review** tab when the same supplier and SKU appear twice. In this synt
 
 Import or export identifiers as text so the leading zeros survive. Resolve the conflict against the supplier’s quote before using a price on a purchase order. This example was verified locally with synthetic inputs.
 
+**Review incoming quotes before the next purchase order.** The synthetic workbook puts the latest $25.75 quote for `VALVE-007` alongside the protected $22.00 negotiated cost. Both values stay visible so the buyer can check the agreement before ordering. The workflow compares catalog files. Purchase receipts and FIFO cost layers stay in your inventory or accounting system.
+
 ## Quick start · free, no sign-in
 
 1. Open [baseline.csv](baseline.csv) and [current.csv](current.csv). The supplier reordered three SKUs. Only the baseline holds buyer notes and negotiated costs.
