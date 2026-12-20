@@ -19,6 +19,18 @@ To use the interactive demo offline, right-click [this HTML file](https://raw.gi
 
 **Compare two suppliers before approving an order.** Open the [free vendor quote calculator](https://sites.google.com/view/bizzycore-buyer-tools/compare-vendor-quotes?utm_source=github&utm_medium=workflow&utm_campaign=stockout_to_bid_comparison&utm_content=quote_calculator) to check minimum quantities, case sizes, freight, and lead times. In the sample, the $11.20 quote requires 600 units and arrives after the 10-day deadline. The $12.35 quote covers the 300 units needed, costs $3,785 with freight, and arrives in seven days. If the purchase calls for three bids, payment timing, or a saved Excel comparison, use the separate [Supplier Bid Comparison Toolkit ($49)](https://carpenterchris0.gumroad.com/l/supplier-bid-comparison?utm_source=github&utm_medium=workflow&utm_campaign=stockout_to_bid_comparison&utm_content=three_bid_workbook).
 
+### Three quotes for one order
+
+The paid Excel workbook compares three manually entered quotes for the same requirement. In this synthetic example, a buyer needs 1,200 units by day 21. All days are measured from the purchase order.
+
+| Offer | Quoted unit price | Units ordered | Landed cash | Payment due | Arrival |
+|---|---:|---:|---:|---:|---:|
+| A | $12.35 | 1,200 | $14,748.60 | Day 30 | Day 14 |
+| B | $12.00 | 1,200 | $15,006.72 | Day 10 | Day 18 |
+| C | $11.20 | 1,500 | $18,330.00 | Day 0 | Day 32 |
+
+Offer C has the lowest quoted unit price. Its minimum order adds 300 units, and it requires $3,581.40 more landed cash than Offer A on earlier payment terms. The workbook shows estimated financing, delay costs, and potential recovery on excess stock separately from landed cash.
+
 **Compare two versions of the same supplier catalog.** Start with the free n8n workflow to see which prices and availability changed. It runs where you host n8n. There is no Apify request. Hosting or execution limits may apply.
 
 **Use [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=workbook_example)** when a buyer needs an updated Excel file with manual decisions preserved. The listed charge is **$1 per completed workbook**, independent of row count within the Actor limits. Check your platform and storage terms before running. No subscription is required by this example.
