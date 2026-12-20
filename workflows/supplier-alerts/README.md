@@ -164,7 +164,9 @@ A restock alert says GASKET-014 is available again. Before placing an order, che
 | 40 units | 134 units | Above reorder point |
 | 0 units | 94 units | Review reorder now |
 
-Enter those values in the [free reorder-point calculator](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=free_calculator). A 14-unit gap below the threshold is a reason to review the order, not an order quantity. Check the updated delivery date and the supplier's minimum, case size and freight before committing. To compare three order quantities and their budget impact, see the existing [Inventory Reorder and MOQ Planner ($39)](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=excel_planner).
+Enter those values in the [free reorder-point calculator](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=free_calculator). A 14-unit gap below the threshold is a reason to review the order, not an order quantity. Check the updated delivery date and the supplier's minimum, case size and freight before committing. 
+
+For a separate synthetic example, consider 12 units per day, 14 days of lead time, four safety days, a 14-day review interval and an inventory position of 190. The reorder point is 216 and the order-up-to level is 384, leaving an unrounded need of 194 units. A 240-unit supplier minimum and 24-unit cases require 10 cases. At $12 per unit plus $110 freight, the order costs **$2,990**, or **$190 over a $2,800 budget**. Use the [Inventory Reorder and MOQ Planner ($39)](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=excel_planner) to compare up to three scenarios before approving an order.
 
 ## Free daily supplier intelligence preview
 
