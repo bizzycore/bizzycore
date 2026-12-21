@@ -8,4 +8,9 @@ Use one row per SKU, the same price and unit basis, and costs and selling prices
 
 ## Evaluate weekly monitoring
 
-BizzyCore is evaluating a $249/month offer for a recurring supplier exception report. [Email BizzyCore about a pilot](mailto:bizzycore@gmail.com?subject=Supplier%20margin%20pilot) with your approximate SKU count, supplier update frequency, and a fictional or anonymized example. Keep purchase costs, sell prices and customer records out of email. No payment or signup is required to use the diagnostic.
+BizzyCore is evaluating a $249/month supplier exception report. [Email BizzyCore about a pilot](mailto:bizzycore@gmail.com?subject=Supplier%20margin%20pilot&body=Approximate%20number%20of%20SKUs%3A%0ASupplier%20updates%20per%20month%3A%0AException%20you%20need%20to%20catch%3A%0A) with your approximate SKU count, how often costs change, and an example of the kind of exception you need to catch. Leave purchase costs, selling prices, customer records, and attachments out of email. You can use the free diagnostic without signing up.
+
+## Continue a supplier pricing workflow
+
+- **Update a spreadsheet each time a supplier sends new prices.** [Keep My Columns](https://apify.com/bizzycore/keep-my-columns) matches authorized exports by SKU and preserves fields such as negotiated costs, notes, and approvals. It runs on Apify and costs $1 per completed workbook.
+- **Compare competing quotes for an order.** The [$49 Supplier Bid Comparison Toolkit](https://carpenterchris0.gumroad.com/l/supplier-bid-comparison) is a one-time Excel purchase for comparing vendor quotes and their landed costs.
