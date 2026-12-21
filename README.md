@@ -12,6 +12,10 @@ More recently, I've gotten hands-on with AI agents, automation, Codex, OpenClaw,
 
 ## Selected work
 
+### [Facility Signals Action Board](samples/facility-signals)
+
+Screen 25 announced U.S. industrial projects by territory and product fit with a sortable CSV and source-linked PDF. Preview five projects free or buy the December 18 edition for $99. [See the Woodstock coatings bid example](samples/facility-signals#water-tank-coatings-bid-example).
+
 ### [ai-skills](https://github.com/bizzycore/ai-skills)
 
 A compact set of reusable agent workflows with clear inputs, guardrails, and output expectations. It includes practical skills for writing, OpenClaw operations, troubleshooting, research, and document-heavy work.
@@ -31,10 +35,6 @@ Compare supplier XLSX, CSV, or TSV exports, map your columns, and download prici
 ### [Supplier invoice line check for Make](workflows/supplier-alerts#check-an-invoice-in-make)
 
 Compare one invoice line with its matching purchase order line in integer cents. The guide includes a synthetic example, tolerance checks, and an importable blueprint to run on demand.
-
-### [Facility Signals bid example for coatings contractors](samples/facility-signals#water-tank-coatings-bid-example)
-
-See how a deadline discrepancy, an addendum and long-term bond requirements affect whether to bid on two municipal water tanks.
 
 ## Background
 
