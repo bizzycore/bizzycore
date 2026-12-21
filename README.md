@@ -16,11 +16,13 @@ More recently, I've gotten hands-on with AI agents, automation, Codex, OpenClaw,
 
 A compact set of reusable agent workflows with clear inputs, guardrails, and output expectations. It includes practical skills for writing, OpenClaw operations, troubleshooting, research, and document-heavy work.
 
-### [Supplier comparison workflows](https://github.com/bizzycore/bizzycore/tree/main/workflows/supplier-alerts)
+### [Supplier price comparison and stock alerts for n8n](https://github.com/bizzycore/bizzycore/tree/main/workflows/supplier-alerts)
 
-I built these examples around a purchasing problem I know well. When the next price file arrives, which items need a second look? [Compare two supplier price lists in your browser](https://sites.google.com/view/bizzycore-buyer-tools/compare-supplier-price-lists?utm_source=github&utm_medium=profile&utm_campaign=supplier_comparison) with sample data or your own CSV files. No sign-in or file upload required.
+I built these examples to help procurement teams review what changed when a supplier sends a new catalog.
 
-Try the sample exports and see how the workflow flags stockouts, price increases and currency changes while preserving negotiated costs in the workbook.
+- [Compare two supplier CSVs in your browser](https://sites.google.com/view/bizzycore-buyer-tools/compare-supplier-price-lists?utm_source=github&utm_medium=profile&utm_campaign=supplier_comparison). The calculator uses sample files or your own CSVs. It needs no sign-in or upload.
+- [Read the free n8n sample report](https://github.com/bizzycore/bizzycore/blob/main/workflows/supplier-alerts/supplier-intelligence-example.csv). It shows stockouts, currency changes and a quote that switches from one unit to a case.
+- [Inspect an example Excel workbook](https://github.com/bizzycore/bizzycore/blob/main/workflows/supplier-alerts/apify-synthetic.xlsx) if you need to carry negotiated costs and buyer notes into the next CSV or Excel export. [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=profile&utm_campaign=supplier_comparison&utm_content=keep_my_columns) requires an Apify account and costs $1 per completed workbook.
 
 ## Background
 
