@@ -186,6 +186,17 @@ Enter those values in the [free reorder-point calculator](https://sites.google.c
 
 For a separate synthetic example, consider 12 units per day, 14 days of lead time, four safety days, a 14-day review interval and an inventory position of 190. The reorder point is 216 and the order-up-to level is 384, leaving an unrounded need of 194 units. A 240-unit supplier minimum and 24-unit cases require 10 cases. At $12 per unit plus $110 freight, the order costs **$2,990**, or **$190 over a $2,800 budget**. Use the [Inventory Reorder and MOQ Planner ($39)](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=workflow&utm_campaign=late_inbound_reorder&utm_content=excel_planner) to compare up to three scenarios before approving an order.
 
+### Worked example · a late customer payment squeezes purchasing cash
+
+The supplier needs $13,000 in week 1. You start with $12,000 in cash, want to keep a $5,000 reserve and have $4,000 available on an undrawn credit line. A wholesale customer owes you $10,000. Keep the supplier payment in week 1 and compare receiving the customer's cash that week with receiving it one week later.
+
+| Customer payment arrives | Week 1 credit drawn | Week 1 closing cash | Below the $5,000 reserve |
+|---|---:|---:|---:|
+| Week 1 | $0 | $9,000 | $0 |
+| Week 2 | $4,000 | $3,000 | $2,000 |
+
+The timing changes how much cash is available even though the order value stays the same. When the delayed payment arrives in week 2, this example repays the $4,000 draw and closes at $9,000. The figures exclude interest and assume no other receipts or payments. The [Working Capital & Cash Flow Simulator ($39)](https://carpenterchris0.gumroad.com/l/working-capital-cash-flow?utm_source=github&utm_medium=workflow&utm_campaign=supplier_payment_timing) lets you compare three 13-week scenarios using your own payments, receipt timing and credit line.
+
 ## Free daily supplier intelligence preview
 
 [Open the eight-row synthetic report](supplier-intelligence-example.csv) to see the decisions the workflow surfaces. VALVE-007 rose $1.25 per unit and lost 3.21 margin points in the sample. SEAL-008 went to review because the quote changed from a unit to a case. This CSV came from the workflow's manual demo in n8n 2.50.16.
