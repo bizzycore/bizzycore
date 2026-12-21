@@ -261,3 +261,7 @@ For a daily supplier feed, configure an authorized direct HTTPS CSV or XLSX, cho
 The comparison code, retry and suppression conditions, and synthetic CSV/XLSX fixtures were validated locally. It has been submitted for n8n review. Hosted production execution remains to be verified on a configured n8n instance.
 
 **Optional paid upgrade from BizzyCore.** [Keep My Columns](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=supplier_intelligence&utm_content=keep_my_columns) produces a separate Excel workbook that preserves selected buyer-maintained columns on matching IDs. Apify lists it at $1 per completed workbook. The free workflow does not call Apify.
+
+## For purchasing publishers and educators
+
+If you publish a purchasing newsletter or run distributor training, [apply to the BizzyCore affiliate program](https://carpenterchris0.gumroad.com/affiliates). Include your publication or training site, who it serves, and how you would share the tool. Approved affiliates can earn a 40% commission through Gumroad on eligible sales of selected paid workbooks, including the Supplier Bid Comparison Toolkit. Disclose the commission next to any referral link.
