@@ -32,6 +32,10 @@ Compare supplier XLSX, CSV, or TSV exports, map your columns, and download prici
 
 Compare one invoice line with its matching purchase order line in integer cents. The guide includes a synthetic example, tolerance checks, and an importable blueprint to run on demand.
 
+### [Facility Signals bid example for coatings contractors](samples/facility-signals#water-tank-coatings-bid-example)
+
+See how a deadline discrepancy, an addendum and long-term bond requirements affect whether to bid on two municipal water tanks.
+
 ## Background
 
 I've built businesses, led enterprise deals, managed partnerships, and worked across fintech, payments, SaaS, and complex commercial operations. I use that experience to decide what an AI workflow should do, where it can fail, and whether it is useful outside a demo.
