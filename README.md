@@ -28,6 +28,10 @@ I built these examples to help procurement teams review what changed when a supp
 
 Compare supplier XLSX, CSV, or TSV exports, map your columns, and download pricing exceptions. The tool runs offline and estimates annual gross profit exposure when you supply volume.
 
+### [Supplier invoice line check for Make](workflows/supplier-alerts#check-an-invoice-in-make)
+
+Compare one invoice line with its matching purchase order line in integer cents. The guide includes a synthetic example, tolerance checks, and a downloadable blueprint that starts with scheduling off.
+
 ## Background
 
 I've built businesses, led enterprise deals, managed partnerships, and worked across fintech, payments, SaaS, and complex commercial operations. I use that experience to decide what an AI workflow should do, where it can fail, and whether it is useful outside a demo.
