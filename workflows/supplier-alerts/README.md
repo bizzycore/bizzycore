@@ -2,6 +2,8 @@
 
 ## Try three free examples
 
+**See the dollar impact before repricing.** Use the [free offline supplier margin diagnostic](../../tools/supplier-margin) to compare two XLSX or CSV snapshots, estimate annual gross profit exposure from your projected unit volume, and download the SKUs that need review. In the fictional example, an $8 increase across 1,500 projected annual units puts $12,000 of gross profit at risk at an unchanged selling price. The diagnostic page also points to the existing $49 toolkit for comparing replacement quotes and the proposed $249/month monitoring pilot for repeat cost updates.
+
 [Open the live supplier comparison](https://sites.google.com/view/bizzycore-buyer-tools/compare-supplier-price-lists?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools), or use the [wholesale margin](https://sites.google.com/view/bizzycore-buyer-tools/wholesale-profit-margin-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) and [reorder point](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=buyer_tools) calculators in your browser. Enter sample values immediately or compare two local CSV files without uploading them. For a scheduled n8n feed, [preview the sample exception report](#free-daily-supplier-intelligence-preview) before importing the workflow.
 
 
