@@ -24,6 +24,10 @@ I built these examples to help procurement teams review what changed when a supp
 - [Read the free n8n sample report](https://github.com/bizzycore/bizzycore/blob/main/workflows/supplier-alerts/supplier-intelligence-example.csv). It shows stockouts, currency changes and a quote that switches from one unit to a case.
 - [Inspect an example Excel workbook](https://github.com/bizzycore/bizzycore/blob/main/workflows/supplier-alerts/apify-synthetic.xlsx) if you need to carry negotiated costs and buyer notes into the next CSV or Excel export. [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=profile&utm_campaign=supplier_comparison&utm_content=keep_my_columns) requires an Apify account and costs $1 per completed workbook.
 
+### [Free supplier margin diagnostic](tools/supplier-margin)
+
+Compare supplier XLSX, CSV, or TSV exports, map your columns, and download pricing exceptions. The tool runs offline and estimates annual gross profit exposure when you supply volume.
+
 ## Background
 
 I've built businesses, led enterprise deals, managed partnerships, and worked across fintech, payments, SaaS, and complex commercial operations. I use that experience to decide what an AI workflow should do, where it can fail, and whether it is useful outside a demo.
