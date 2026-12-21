@@ -6,6 +6,12 @@ Compare previous and current XLSX, CSV, or TSV price lists for one supplier. Sel
 
 Use one row per SKU, the same price and unit basis, and costs and selling prices in the same currency for each row. Use plain decimal amounts. Excel formulas require saved values. Current limit is 20,000 rows per file. The browser keeps input in memory only. The page makes no network requests, and any exported CSV remains on your device.
 
+## Measure repricing delay
+
+If you already changed the selling price after a supplier’s cost increase, map both effective dates in the current file. Enter the dates as YYYY-MM-DD text and include projected annual units. The report shows elapsed days and the estimated incremental cost during the delay. It assumes annual sales volume is spread evenly over the year. Keep this estimate separate from annual exposure for the same SKU.
+
+Try the fictional example. One SKU costs $1 more per unit for 30 days before its selling price changes. At 1,800 projected units a year, the estimate is $147.95 for the delay. If either date or the volume is missing, the report leaves the dollar estimate blank.
+
 ## Evaluate weekly monitoring
 
 BizzyCore is evaluating a $249/month supplier exception report. [Email BizzyCore about a pilot](mailto:bizzycore@gmail.com?subject=Supplier%20margin%20pilot&body=Approximate%20number%20of%20SKUs%3A%0ASupplier%20updates%20per%20month%3A%0AException%20you%20need%20to%20catch%3A%0A) with your approximate SKU count, how often costs change, and an example of the kind of exception you need to catch. Leave purchase costs, selling prices, customer records, and attachments out of email. You can use the free diagnostic without signing up.

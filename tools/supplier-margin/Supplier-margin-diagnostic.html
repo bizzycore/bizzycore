@@ -49,6 +49,7 @@ th {position:sticky; top:0;background:#f3f7f3}
 <label>Maximum missing baseline SKUs (%) <input id="missing" type="number" value="0" min="0" max="100" step=".01"></label>
 </div>
 <p>Set a currency per snapshot unless you map a currency column. Annual units are optional. Missing volume leaves annual exposure unknown.</p>
+<p>To estimate exposure during a repricing delay, map the cost effective date and selling price effective date in the current file. Supply both as YYYY-MM-DD text. The selling price must have changed, and annual units are required for the dollar estimate.</p>
 <div class="actions"><button id="run" class="primary" disabled>Compare snapshots</button></div>
 <p id="status" role="status"></p>
 </section>
@@ -58,6 +59,7 @@ th {position:sticky; top:0;background:#f3f7f3}
 <div class="actions"><button id="download">Download exceptions CSV</button></div>
 <div class="scroll"><table id="table"></table></div>
 <p>Annual exposure assumes the same volume in both periods. Cost, selling price, and exposure use each row’s currency. Check freight, contract terms, and volume before repricing.</p>
+<p>Delay exposure assumes annual volume is spread evenly through the year. Keep it separate from annual exposure when assessing the same cost change.</p>
 </section>
 <section>
 <h2>Evaluate recurring monitoring</h2>
@@ -564,12 +566,21 @@ const fields = [
   ['currency','Currency column',false,['currency','currency code','ccy']],
   ['annual_units','Expected annual units',false,['annual units','projected annual units','annual volume','annual quantity']],
 ];
+const currentDateFields = [
+  ['cost_effective_date','Cost effective date',false,['cost effective date','supplier cost effective date']],
+  ['selling_price_effective_date','Selling price effective date',false,['selling price effective date','sell price effective date','repricing date']],
+];
 const reportFields = [
   ['sku','SKU'],['currency','Currency'],['unit_cost_increase','Cost change/unit'],
   ['gross_profit_decline_per_unit','Gross profit decline/unit'],
   ['annual_units_assumed','Annual units'],['annual_gross_profit_at_risk','Annual exposure'],
-  ['minimum_sell_for_target_margin','Target selling price'],['action','Action'],
+  ['minimum_sell_for_target_margin','Target selling price'],
 ];
+const timingReportFields = [
+  ['cost_change_to_reprice_days','Days before repricing'],
+  ['estimated_gross_profit_exposure_during_lag','Exposure during repricing delay'],
+];
+const actionField = ['action','Action'];
 const matches = value => String(value ?? '').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');
 const get = id => document.getElementById(id);
 const create = (tag,text = '') => {
@@ -579,9 +590,11 @@ const create = (tag,text = '') => {
 };
 const panels = [];
 let currentReport = [];
+let currentReportFields = [];
 
 function clearReport() {
   currentReport = [];
+  currentReportFields = [];
   get('results').hidden = true;
   get('table').replaceChildren();
   get('totals').replaceChildren();
@@ -606,7 +619,7 @@ function option(value,label) {
   return o;
 }
 
-for (const heading of ['Previous snapshot','Current snapshot']) {
+for (const [index, heading] of ['Previous snapshot','Current snapshot'].entries()) {
   const panel = create('fieldset');
   panel.append(create('legend',heading));
   const file = create('input');
@@ -628,7 +641,8 @@ for (const heading of ['Previous snapshot','Current snapshot']) {
   currency.maxLength = 3;
   labeled(panel,'Currency for rows without a mapped currency',currency);
   get('files').append(panel);
-  const state = {file,tabs,header,currency,mapping,book:null,rows:[],map:{},version:0};
+  const columns = index === 1 ? [...fields,...currentDateFields] : fields;
+  const state = {file,tabs,header,currency,mapping,columns,book:null,rows:[],map:{},version:0};
   panels.push(state);
   file.addEventListener('change',() => loadFile(state));
   tabs.addEventListener('change',() => readSheet(state));
@@ -674,7 +688,7 @@ function displayMapping(panel) {
   panel.map = {};
   const header = panel.rows[Number(panel.header.value) - 1];
   if (header) {
-    for (const [field,label,required,aliases] of fields) {
+    for (const [field,label,required,aliases] of panel.columns) {
       const select = create('select');
       select.append(option('',required ? 'Select a column' : 'None'));
       for (const [index,name] of header.entries()) {
@@ -723,17 +737,19 @@ function compareSheets() {
     currentReport = result.results.filter(row => row.reason || row.below_target ||
       Number(row.unit_cost_increase) !== 0 || Number(row.gross_profit_decline_per_unit) > 0 ||
       row.gross_profit_decline_per_unit === null);
+    const hasTiming = currentDateFields.some(([field]) => panels[1].map[field]?.value);
+    currentReportFields = [...reportFields,...(hasTiming ? timingReportFields : []),actionField];
     const totals = get('totals');
     for (const t of result.totals) totals.append(create('p',t.annual_gross_profit_at_risk === null ?
       t.currency + ' exposure unknown.' :
       `${t.currency} ${t.annual_gross_profit_at_risk} estimated annual exposure across ${t.quantified_rows} quantified rows.`));
     const table = get('table');
     const heading = table.createTHead().insertRow();
-    for (const [,label] of reportFields) heading.append(create('th',label));
+    for (const [,label] of currentReportFields) heading.append(create('th',label));
     const body = table.createTBody();
     for (const row of currentReport.slice(0,250)) {
       const line = body.insertRow();
-      for (const [field] of reportFields) {
+      for (const [field] of currentReportFields) {
         line.insertCell().textContent = row[field] ?? (field === 'action' ? row.reason?.replaceAll('_',' ') : '') ?? '';
       }
     }
@@ -749,10 +765,10 @@ function csvCell(value, numeric) {
   return '"' + cell.replaceAll('"','""') + '"';
 }
 get('download').addEventListener('click',() => {
-  const lines = [reportFields.map(([,label]) => csvCell(label,false)).join(',')];
+  const lines = [currentReportFields.map(([,label]) => csvCell(label,false)).join(',')];
   for (const row of currentReport) {
-    lines.push(reportFields.map(([field], index) => csvCell(row[field] ??
-      (field === 'action' ? row.reason : ''),index > 1 && index < 7)).join(','));
+    lines.push(currentReportFields.map(([field], index) => csvCell(row[field] ??
+      (field === 'action' ? row.reason : ''),index > 1 && field !== 'action')).join(','));
   }
   const url = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'],{type:'text/csv;charset=utf-8'}));
   const link = create('a');
@@ -773,7 +789,7 @@ get('example').addEventListener('click',() => {
     p.version++; p.book = null; p.file.value = '';
     p.tabs.replaceChildren(option(0,'Fictional example'));
     p.header.value = 1; p.currency.value = '';
-    const cols = fields.map(([field]) => field);
+    const cols = p.columns.map(([field]) => field);
     const rows = index ? example.current : example.baseline;
     p.rows = [cols,...rows.map(row => cols.map(col => row[col] ?? ''))];
     displayMapping(p);
