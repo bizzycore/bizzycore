@@ -30,7 +30,7 @@ Compare supplier XLSX, CSV, or TSV exports, map your columns, and download prici
 
 ### [Supplier invoice line check for Make](workflows/supplier-alerts#check-an-invoice-in-make)
 
-Compare one invoice line with its matching purchase order line in integer cents. The guide includes a synthetic example, tolerance checks, and a downloadable blueprint that starts with scheduling off.
+Compare one invoice line with its matching purchase order line in integer cents. The guide includes a synthetic example, tolerance checks, and an importable blueprint to run on demand.
 
 ## Background
 
