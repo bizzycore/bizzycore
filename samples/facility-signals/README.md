@@ -1,10 +1,12 @@
-# Facility Signals Action Board sample
+# Facility Signals Action Board
 
-Use this five-project sample to decide which industrial expansion is worth researching for your sales territory. Each row includes a dated source, project details, and a question to check before pursuing the account.
+For industrial suppliers deciding which planned facilities to research next. The December 18, 2026 edition covers **25 announced U.S. projects** with locations, dated sources and a supplier research question for each project. The **$99 one-time purchase** includes the five-page PDF, sortable CSV and internal-business-use license.
 
-[Download the free CSV](https://raw.githubusercontent.com/bizzycore/bizzycore/main/samples/facility-signals/2026-12-18-five-project-sample.csv)
+[Get the 25-project Action Board on Gumroad for $99](https://gum.co/u/djbntkyl) · [Download the free five-project CSV](https://raw.githubusercontent.com/bizzycore/bizzycore/main/samples/facility-signals/2026-12-18-five-project-sample.csv)
 
-For example, filter Location to South Carolina. The sample shows automotive assembly in Blythewood, precision fluid controls in Rock Hill, and poultry processing in Ward. Open the original announcement in the Source URL column and check the research question against your product line.
+Try the sample on one territory. Filter to South Carolina for automotive assembly in Blythewood, precision fluid controls in Rock Hill and poultry processing in Ward. Pick a project that fits your product line, then open its original announcement and use the research question to decide what to verify before contacting the account. The board covers announced projects. Verify current status and purchasing opportunities with the linked sources.
+
+---
 
 ## Water tank coatings bid example
 
@@ -23,11 +25,3 @@ On December 21, eVA showed this bid as open and listed January 22, 2027 at 4 p.m
 If you estimate or buy for a coatings contractor, we’re testing a regional digest with trade-matched bids, checked deadlines, addenda and reasons to pass early. Tell us your trade, states, what you use today and whether you’d budget **$299/month** for that coverage. This is a request for feedback. There is no checkout or obligation.
 
 [Reply about the Woodstock example](mailto:bizzycore@gmail.com?subject=Facility%20Signals%20Woodstock%20pilot&body=Company%20and%20role%3A%0ATrade%20and%20states%3A%0AWhat%20we%20use%20today%3A%0AWould%20we%20budget%20%24299%2Fmonth%3F%20Yes%20%2F%20No%20%2F%20If%3A)
-
-## Full December 18, 2026 edition
-
-The **$99 one-time purchase** includes all 25 ranked projects in a five-page PDF and sortable CSV, plus the internal-business-use license.
-
-[Get the full Action Board on Gumroad](https://gum.co/u/djbntkyl)
-
-The board covers announced projects. Verify current project status and any purchasing opportunities with the linked sources. The purchase covers this edition.
