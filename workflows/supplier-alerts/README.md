@@ -35,6 +35,8 @@ Offer C has the lowest quoted unit price. Its minimum order adds 300 units, and 
 
 **Use [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=workbook_example)** when a buyer needs an updated Excel file with manual decisions preserved. The listed charge is **$1 per completed workbook**, independent of row count within the Actor limits. Check your platform and storage terms before running. No subscription is required by this example.
 
+**Before opening Apify’s input page.** Check the [completed example workbook](apify-synthetic.xlsx) for the Master, Review, and Changes sheets. For a file upload, have a prior and current export ready as values-only, single-sheet XLSX or UTF-8 CSV, up to 4 MB each. The Input form has separate uploads for the two files. Replace the sample row arrays with `[]`, enter your exact matching and protected column names, and check the $1 completed-workbook price before starting. With the example files, match on `store` and `sku` and protect `buyerNote`.
+
 | Task | Free SKU workflow | Keep My Columns |
 |---|---|---|
 | Match records | One unique SKU | One or more identifiers, such as store plus SKU |
