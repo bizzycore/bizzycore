@@ -31,6 +31,8 @@ The paid Excel workbook compares three manually entered quotes for the same requ
 
 Offer C has the lowest quoted unit price. Its minimum order adds 300 units, and it requires $3,581.40 more landed cash than Offer A on earlier payment terms. The workbook shows estimated financing, delay costs, and potential recovery on excess stock separately from landed cash.
 
+**Compare bids, plan replenishment, and price a wholesale order.** If you need all three toolkits, the [Complete Business Toolkit Bundle ($99)](https://carpenterchris0.gumroad.com/l/complete-business-toolkit?utm_source=github&utm_medium=workflow&utm_campaign=supplier_decisions&utm_content=three_tool_bundle) includes them. The three separate purchases total $127 ($49 + $39 + $39). Each toolkit has its own offline calculator and Excel workbook.
+
 **Compare two versions of the same supplier catalog.** Start with the free n8n workflow to see which prices and availability changed. It runs where you host n8n. There is no Apify request. Hosting or execution limits may apply.
 
 **Use [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=workbook_example)** when a buyer needs an updated Excel file with manual decisions preserved. The listed charge is **$1 per completed workbook**, independent of row count within the Actor limits. Check your platform and storage terms before running. No subscription is required by this example.
