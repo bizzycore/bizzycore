@@ -10,7 +10,7 @@ To use the interactive demo offline, right-click [this HTML file](https://raw.gi
 | Try it | What to check |
 |---|---|
 | Supplier discrepancy report | A supplier quote rises from $24.50 to $25.75 while the negotiated cost stays $22.00. Download the three-row exception CSV from the demo, or inspect the before-and-after files below. |
-| Wholesale quote contribution | A $24,000 example order yields $2,711.77 after goods cost, freight, commission and simple financing. Change the payment window to see its effect. |
+| Wholesale quote contribution | A $24,000 example order yields $2,711.77 when financing landed goods for 70 days at 12%. The paid example also finances $670 in freight and order costs. That adds $15.42 in interest and leaves $2,696.35 in contribution. |
 | Minimum order and case rounding | Demand for 290 units, a 500-unit minimum and a 24-unit case result in an order for 504 units. |
 
 [Keep My Columns](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=public_demo&utm_campaign=supplier_decisions&utm_content=readme_actor) · [Supplier Bid Comparison Toolkit](https://carpenterchris0.gumroad.com/l/supplier-bid-comparison?utm_source=github&utm_medium=public_demo&utm_campaign=supplier_decisions&utm_content=readme_bid) · [Wholesale Deal Calculator](https://carpenterchris0.gumroad.com/l/wholesale-deal-calculator?utm_source=github&utm_medium=public_demo&utm_campaign=supplier_decisions&utm_content=readme_margin) · [Inventory Reorder and MOQ Planner](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=public_demo&utm_campaign=supplier_decisions&utm_content=readme_reorder)
