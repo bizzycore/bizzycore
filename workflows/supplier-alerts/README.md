@@ -50,6 +50,25 @@ Offer C has the lowest quoted unit price. Its minimum order adds 300 units, and 
 
 [Open the prefilled supplier-price example on Apify](https://apify.com/bizzycore/keep-my-columns/examples/compare-supplier-price-lists-and-keep-negotiated-costs) to see the inputs for a separate example that preserves negotiated costs and buyer notes. The example page is public. Starting a run requires an Apify account. Check the **$1 per completed workbook** price before starting. A second run can incur a second charge.
 
+**Supply an explicit JSON body for API integrations.** If an integration shows a `helloWorld` placeholder, replace it with a complete input such as the synthetic example below. You can check the field names against the [current OpenAPI schema](https://api.apify.com/v2/actors/bizzycore~keep-my-columns/builds/default/openapi.json). Identifiers remain strings so their leading zeros survive.
+
+```json
+{
+  "prior": [
+    {"sku": "00041", "availableUnits": 12, "buyerNote": "Confirm next delivery"},
+    {"sku": "00042", "availableUnits": 5, "buyerNote": "Retain until inventory clears"}
+  ],
+  "current": [
+    {"sku": "00041", "availableUnits": 8},
+    {"sku": "00043", "availableUnits": 20}
+  ],
+  "keys": ["sku"],
+  "protected": ["buyerNote"]
+}
+```
+
+A local run matched `00041`, kept its buyer note and updated its availability to eight units. It added `00043` and placed the missing `00042` in Review. Check the price and run settings before using the hosted Actor.
+
 **Refresh a catalog when suppliers reuse part numbers.** If two suppliers both use part `012`, match on supplier plus part number and preserve the internal SKU separately. [Preview the existing vendor-catalog example](https://apify.com/bizzycore/keep-my-columns/examples/update-vendor-catalogs-and-preserve-internal-sku-mappings?utm_source=github&utm_medium=workflow&utm_campaign=catalog-refresh-vendor-sku). In the preview, match on `["vendor","part"]` and protect `["internalSKU"]`. The two suppliers’ part `012` keeps two distinct internal SKUs, new part `014` starts without a mapping, and a blank part number goes to Review. Previewing the inputs needs no sign-in. In a local synthetic test with 500 part numbers per supplier, the workbook matched 998 unambiguous records, added one new part without inheriting a mapping, and held five rows for review. Matching on part number alone produced zero matches. Start with an existing mapping. The Actor preserves it through a refresh. New mappings require buyer review. A completed hosted workbook costs $1.
 
 
