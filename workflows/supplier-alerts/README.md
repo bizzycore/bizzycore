@@ -197,6 +197,19 @@ The supplier needs $13,000 in week 1. You start with $12,000 in cash, want to ke
 
 The timing changes how much cash is available even though the order value stays the same. When the delayed payment arrives in week 2, this example repays the $4,000 draw and closes at $9,000. The figures exclude interest and assume no other receipts or payments. The [Working Capital & Cash Flow Simulator ($39)](https://carpenterchris0.gumroad.com/l/working-capital-cash-flow?utm_source=github&utm_medium=workflow&utm_campaign=supplier_payment_timing) lets you compare three 13-week scenarios using your own payments, receipt timing and credit line.
 
+### Before you reorder after a promotion
+
+Calculate the same SKU twice. Use recent full-price sales for the planning case and keep the promotion rate as a separate stress test. If the item was out of stock during the comparison period, check whether the lower sales reflect fewer units available to buy. [Wholesale Managers’ post‑promotion buying analysis](https://wholesalemanagers.com/news/us-cyber-week-hits-a-record-486bn-online-what-wholesalers-should-read-into-it/)
+
+For this synthetic example, 179 on hand plus 35 confirmed inbound minus 14 committed gives an inventory position of 200 units. Both cases use a 14-day lead time and four days of safety stock.
+
+| Demand assumption | Reorder point | Decision at 200 units |
+|---|---:|---|
+| Promotion pace of 15 units per day | 270 | Review reorder now |
+| Regular pace of 8 units per day | 144 | Above reorder point |
+
+In the [free calculator](https://sites.google.com/view/bizzycore-buyer-tools/inventory-reorder-point-calculator?utm_source=github&utm_medium=workflow&utm_campaign=restock_to_reorder), enter 60 safety units for the first case and 32 for the second. With a 14-day review interval, a 240-unit minimum, cases of 24, a $12 unit cost and $110 freight, the first case rounds up to 288 units and $3,566 in cash. The regular-demand case calls for no order today. The [Inventory Reorder and MOQ Planner ($39)](https://carpenterchris0.gumroad.com/l/inventory-reorder-moq?utm_source=github&utm_medium=workflow&utm_campaign=restock_to_reorder) compares both assumptions and flags the $566 gap against a $3,000 budget.
+
 ## Free daily supplier intelligence preview
 
 [Open the eight-row synthetic report](supplier-intelligence-example.csv) to see the decisions the workflow surfaces. VALVE-007 rose $1.25 per unit and lost 3.21 margin points in the sample. SEAL-008 went to review because the quote changed from a unit to a case. This CSV came from the workflow's manual demo in n8n 2.50.16.
