@@ -95,7 +95,7 @@ python3 compare.py vendor1 --current current.csv
 
 For composite identifiers add `--keys supplier,sku` to both commands. Set `--protect contractCost,buyerNote` to your baseline headers. The defaults match the sample. Include the same options on each invocation. Protect only internal columns. The incoming values for these columns are ignored.
 
-**Paid step** • Inspect the [Actor pricing](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=supplier_alerts) first. Supply APIFY_TOKEN from your own secret manager with scoped Actor and result access. Never paste it into a template, shared file or terminal command. Only if you consent to an Actor charge of up to $1 for this changed comparison, run
+**Paid step** • Inspect the [Actor pricing](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=workflow&utm_campaign=supplier_alerts) first. Supply APIFY_TOKEN from your own secret manager with scoped Actor and result access. Never paste it into a template, shared file or terminal command. The client checks the effective pricing record for one $1 workbook event and stops if it finds additional platform usage charges. Only if you consent to an Actor charge of up to $1 for this changed comparison, run
 
 ```sh
 python3 compare.py vendor1 --current current.csv --allow-paid --total-usd 1

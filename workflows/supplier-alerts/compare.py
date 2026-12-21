@@ -24,13 +24,35 @@ class Apify:
             out=r.read(12000001)
         require(len(out)<=12000000,'Result too large. Inspect the original run.')
         return out if binary else json.loads(out)
-    def validate(self):
-        a=self.request('actors/'+NAME)['data']
-        p=a['pricingInfos'][-1];events=p['pricingPerEvent']['actorChargeEvents']
-        event=events['apify-default-dataset-item']
-        require(a['id']=='Df2Z45YNMz05Ql9aF' and len(events)==1 and event['eventPriceUsd']==1 and event.get('isOneTimeEvent') and not event.get('eventTieredPricingUsd') and a['actorPermissionLevel']=='LIMITED_PERMISSIONS' and not a['defaultRunOptions']['restartOnError'],'Review current Actor settings first')
+    def validate(self, now=None):
+        actor = self.request('actors/' + NAME)['data']
+        now = now or dt.datetime.now(dt.timezone.utc)
+        message = 'Review current Actor pricing and settings before authorizing a run.'
+        history = []
+        for price in actor['pricingInfos']:
+            effective = dt.datetime.fromisoformat(price['startedAt'].replace('Z', '+00:00'))
+            require(effective.utcoffset() is not None, message)
+            if effective <= now:
+                history.append((effective, price))
+        require(history, message)
+        effective = max(t for t, _ in history)
+        current = [price for t, price in history if t == effective]
+        require(len(current) == 1, message)
+        price = current[0]
+        usage_paid_by_user = price.get('isPPEPlatformUsagePaidByUser')
+        require(price['pricingModel'] == 'PAY_PER_EVENT' and
+                (usage_paid_by_user is None or usage_paid_by_user is False), message)
+        events = price['pricingPerEvent']['actorChargeEvents']
+        event = events.get('apify-default-dataset-item', {})
+        charge = event.get('eventPriceUsd')
+        require(actor['id'] == 'Df2Z45YNMz05Ql9aF' and len(events) == 1 and
+                type(charge) in (int, float) and charge == 1 and event.get('isOneTimeEvent') is True and
+                not event.get('eventTieredPricingUsd') and
+                actor['actorPermissionLevel'] == 'LIMITED_PERMISSIONS' and
+                not actor['defaultRunOptions']['restartOnError'], message)
     def start(self,d):
-        return ident(self.request('actors/'+NAME+'/runs?maxTotalChargeUsd=1&timeout=120&memory=512',d)['data']['id'])
+        path = 'actors/' + NAME + '/runs?maxTotalChargeUsd=1&timeout=120&memory=512&restartOnError=false'
+        return ident(self.request(path, d)['data']['id'])
     def result(self,run):
         a=self.request('actor-runs/'+ident(run))['data']
         require(a['actId']=='Df2Z45YNMz05Ql9aF','Wrong Actor')
