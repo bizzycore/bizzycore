@@ -39,6 +39,19 @@ Offer C has the lowest quoted unit price. Its minimum order adds 300 units, and 
 
 **Before opening Apify’s input page.** Check the [completed example workbook](apify-synthetic.xlsx) for the Master, Review, and Changes sheets. For a file upload, have a prior and current export ready as values-only, single-sheet XLSX or UTF-8 CSV, up to 4 MB each. The Input form has separate uploads for the two files. Replace the sample row arrays with `[]`, enter your exact matching and protected column names, and check the $1 completed-workbook price before starting. For inputs with the columns shown in the sample workbook, match on `store` and `sku` and protect `note`.
 
+### Keep recurring prices separate by vendor
+
+When several vendors quote the same item, keep one row per `vendorId` and `itemId`. In Keep My Columns, match on both fields. Preserve buyer-entered fields such as `vendorTaxRate`, `markupRate`, and `buyerNote` as protected columns. Use text IDs so an item like `001` keeps its leading zeros. Review duplicates before using the refreshed Master sheet.
+
+In this fictional example, both rows are for item `001`. The reconciler brings in the new quoted costs and preserves the protected fields. A formula in your spreadsheet applies the approved rates.
+
+| Vendor | New quoted cost | Example tax rate | Example markup | Example proposed price |
+| --- | ---: | ---: | ---: | ---: |
+| North | $10.50 | 5% | 20% | $13.23 |
+| South | $10.10 | 8% | 20% | $13.09 |
+
+The example rounds `cost × (1 + tax rate) × (1 + markup rate)` to cents. Keep your accounting system’s current price and last-updated date in its item export. Look those up by item ID after reconciling the vendor rows.
+
 | Task | Free SKU workflow | Keep My Columns |
 |---|---|---|
 | Match records | One unique SKU | One or more identifiers, such as store plus SKU |
