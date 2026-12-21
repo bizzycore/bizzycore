@@ -18,5 +18,5 @@ BizzyCore is evaluating a $249/month supplier exception report. [Email BizzyCore
 
 ## Continue a supplier pricing workflow
 
-- **Update a spreadsheet each time a supplier sends new prices.** [Keep My Columns](https://apify.com/bizzycore/keep-my-columns) matches authorized exports by SKU and preserves fields such as negotiated costs, notes, and approvals. It runs on Apify and costs $1 per completed workbook.
+- **Update a spreadsheet each time a supplier sends new prices.** [Preview the prefilled Keep My Columns task](https://apify.com/bizzycore/keep-my-columns/examples/compare-supplier-price-lists-and-keep-negotiated-costs) before starting a run. In the example, SKU `007` shows a $1.25 supplier price increase while its $22.00 negotiated cost and buyer note carry forward. SKU `042` changes currency and gets no price delta. For your own approved exports, keep SKU identifiers as text and choose the columns you want to preserve. An Apify account is required to run the task. Each completed workbook costs $1.
 - **Compare competing quotes for an order.** The [$49 Supplier Bid Comparison Toolkit](https://carpenterchris0.gumroad.com/l/supplier-bid-comparison?utm_source=github&utm_medium=diagnostic_readme&utm_campaign=supplier_margin_diagnostic&utm_content=bid_workbook) is a one-time Excel purchase for comparing vendor quotes and their landed costs.
