@@ -352,7 +352,7 @@
     {
       "parameters": {
         "content": "### How it works\nThis template helps purchasing teams check a supplier catalog before using updated prices or stock figures. The manual demo compares two synthetic snapshots. The daily path downloads one supplier's CSV or XLSX file and compares the rows with the last accepted snapshot. The report flags cost and margin changes, stock and lifecycle changes, and rows that need review. An incomplete or ambiguous feed is quarantined without replacing the accepted baseline.\n\n### Setup\nImport the workflow and leave it inactive. Run **Run synthetic catalog demo**. In **Download supplier exception report**, open the Binary output and download `supplier-exceptions.csv`. Check VALVE-007 for a price increase and margin erosion, CAP-042 for a stockout, and BOLT-010 for a currency change, and SEAL-008 for an each-to-case quote change without a false unit-price increase. The demo needs no credentials, sends no messages, and saves no baseline.\n\nFor the daily path, edit **Set supplier source and thresholds**. Set a unique supplier ID, an authorized direct HTTPS file URL, CSV or XLSX, and the column map. CSV must be UTF-8 with headers. XLSX uses its first sheet. Use text SKUs to retain leading zeros. Supply SKU and unit cost. For mixed pack pricing, map `costUnits` to the units-per-quote header. Price and margin deltas require an each price. Use complete catalog exports. A file containing changes only will appear to omit unchanged SKUs. Add your own HTTP credential for a private feed. Check a trusted file before publishing. The first successful scheduled run establishes the baseline.\n\n### Customization\nKeep one nonoverlapping workflow per supplier. Adjust thresholds and execution retention for your data. Optional Slack and email nodes are disabled on import. Configure and enable only one if you need a summary. The report does not place orders.",
-        "width": 770,
+        "width": 1120,
         "height": 510,
         "color": 1
       },
@@ -361,15 +361,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -95,
-        -615
+        -100,
+        -980
       ]
     },
     {
       "parameters": {
         "content": "## Read the supplier export\nUse a direct HTTPS file without redirects. The workflow checks the file, parses CSV headers or the first Excel sheet, and passes the rows with their configuration to comparison.",
-        "width": 1515,
-        "height": 358,
+        "width": 635,
+        "height": 240,
         "color": 7
       },
       "id": "n2",
@@ -377,15 +377,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -95,
-        105
+        500,
+        -420
       ]
     },
     {
       "parameters": {
         "content": "## Compare, export, and save\nCurrency and quote-basis changes require review. A duplicate identifies its first and repeated data records. Ambiguous or incomplete feeds preserve the baseline.",
-        "width": 878,
-        "height": 225,
+        "width": 675,
+        "height": 240,
         "color": 7
       },
       "id": "n3",
@@ -393,15 +393,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1455,
-        -77
+        1460,
+        -420
       ]
     },
     {
       "parameters": {
         "content": "## Send one optional summary\nSet a destination and use credentials you control. Enable only the matching notification node. Delivery can be ambiguous after a failure, so check the recipient side before retrying.",
-        "width": 668,
-        "height": 454,
+        "width": 695,
+        "height": 240,
         "color": 7
       },
       "id": "n4",
@@ -409,15 +409,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2348,
-        -185
+        2315,
+        -420
       ]
     },
     {
       "parameters": {
         "content": "## Try the offline demo\nRun the manual trigger to compare two synthetic supplier exports. Both sample files are represented as rows. The result uses the same report path as the daily workflow.",
-        "width": 555,
-        "height": 197,
+        "width": 550,
+        "height": 240,
         "color": 7
       },
       "id": "n5",
@@ -425,8 +425,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -95,
-        -94
+        -100,
+        -420
       ]
     }
   ],
