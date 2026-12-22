@@ -28,15 +28,17 @@ I built these examples to help procurement teams review what changed when a supp
 - [Read the free n8n sample report](https://github.com/bizzycore/bizzycore/blob/main/workflows/supplier-alerts/supplier-intelligence-example.csv). It shows stockouts, currency changes and a quote that switches from one unit to a case.
 - [Inspect an example Excel workbook](https://github.com/bizzycore/bizzycore/blob/main/workflows/supplier-alerts/apify-synthetic.xlsx) if you need to carry negotiated costs and buyer notes into the next CSV or Excel export. [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=profile&utm_campaign=supplier_comparison&utm_content=keep_my_columns) requires an Apify account and costs $1 per completed workbook.
 
-### Commercial reviews
+### Invoice, pricing and sales tools
 
-If the PO says $8.25 and the invoice says $9.05, that’s $400 to check on 500 units. Here’s what the report looks like before you order.
+An invoice says $9.05 per unit. The purchase order says $8.25. On 500 units, that’s $400 worth checking.
 
-- [Invoice Audit](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#invoice) · $149 for one supplier. See price differences, split shipments and missing lines.
-- [Margin Protection](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#margin) · $99 for up to 500 SKUs. See which cost changes matter most at your sales volume.
-- [Pipeline Recovery](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#pipeline) · $125 for up to 250 open deals. See overdue follow-ups and deals without an owner.
+| Desktop tool | What to check | Free example | One-time purchase |
+| --- | --- | --- | --- |
+| Invoice Audit | Price differences, split shipments and missing lines | [Vendor report](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#invoice) | [Buy for $149](https://carpenterchris0.gumroad.com/l/bsgtyx?utm_source=github&utm_medium=profile&utm_campaign=invoice_audit) |
+| Margin Protection | Which supplier increases cost the most at your sales volume | [Pricing worksheet](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#margin) | [Buy for $99](https://carpenterchris0.gumroad.com/l/ghlutm?utm_source=github&utm_medium=profile&utm_campaign=margin_protection) |
+| Pipeline Recovery | Overdue follow-ups and deals without an owner | [Sales agenda](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#pipeline) | [Buy for $125](https://carpenterchris0.gumroad.com/l/arkxlb?utm_source=github&utm_medium=profile&utm_campaign=pipeline_recovery) |
 
-Each link opens a free fictional sample with a CSV download and an option to request a custom review.
+Each purchase is a self-service download. For a custom review, open the free example and use the inquiry link before ordering. The sample reports use fictional data.
 
 ### [Free supplier margin diagnostic](tools/supplier-margin)
 
