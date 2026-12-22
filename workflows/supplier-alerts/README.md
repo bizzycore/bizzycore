@@ -203,6 +203,12 @@ For the supplied 50 units at 1,250 cents, the expected total is **62,500 cents**
 | 62,550¢ | +50¢ | WITHIN TOLERANCE |
 | 62,551¢ | +51¢ | REVIEW |
 
+### Checking a full invoice export?
+
+At 500 units, a $10.80 PO price and an $11.20 invoice price leave $200 to verify. Start with the free blueprint above for one line. For a full export, [preview the vendor questions and download a sample CSV](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#invoice).
+
+[Invoice Audit ($149 once)](https://carpenterchris0.gumroad.com/l/bsgtyx?utm_source=github&utm_medium=make_guide&utm_campaign=invoice_audit) matches two exports by PO and SKU. It separates repeated keys for manual review. Use one supplier and consistent units. It does not read PDFs or confirm what was received.
+
 ## Optional MCP access
 
 Customers already using [Apify MCP](https://docs.apify.com/mcp) can limit Actor selection to `https://mcp.apify.com?tools=bizzycore/keep-my-columns`. Use your own authorized account. Inspect the schema before sharing any rows. Require a human decision for each billable call. The example client's local spending guard does not cover MCP or other independent runs. This configuration is optional and has not been live-tested.

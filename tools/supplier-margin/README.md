@@ -6,6 +6,12 @@ Compare previous and current XLSX, CSV, or TSV price lists for one supplier. Sel
 
 Use one row per SKU, the same price and unit basis, and costs and selling prices in the same currency for each row. Use plain decimal amounts. Excel formulas require saved values. Current limit is 20,000 rows per file. The browser keeps input in memory only. The page makes no network requests, and any exported CSV remains on your device.
 
+## Which price increase costs more?
+
+A $10 item going up 8% on 1,000 units adds **$800 a month**. A $10 item going up 20% on 50 units adds **$100**. Start with the first item if both selling prices stay fixed.
+
+Use the free diagnostic above for two supplier files. If you already have old cost, new cost, selling price and monthly units together in one export, [see a sample monthly pricing worksheet](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#margin). The separate [Margin Protection desktop tool ($99 once)](https://carpenterchris0.gumroad.com/l/ghlutm?utm_source=github&utm_medium=diagnostic_readme&utm_campaign=monthly_margin) ranks monthly changes and calculates target prices by SKU.
+
 ## Measure repricing delay
 
 If you already changed the selling price after a supplier’s cost increase, map both effective dates in the current file. Enter the dates as YYYY-MM-DD text and include projected annual units. The report shows elapsed days and the estimated incremental cost during the delay. It assumes annual sales volume is spread evenly over the year. Keep this estimate separate from annual exposure for the same SKU.
