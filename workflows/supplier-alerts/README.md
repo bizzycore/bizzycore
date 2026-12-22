@@ -1,5 +1,11 @@
 # Compare two supplier spreadsheets and route price and stock exceptions
 
+## Compare supplier price lists by SKU in Excel
+
+When a new supplier list arrives, review what changed and keep the buyer notes and negotiated costs from your last approved file. In this fictional example, SKU `007` has a $1.25 supplier price increase while its $22.00 negotiated cost stays in the workbook. A separate currency change is flagged for review.
+
+[Preview the prefilled Keep My Columns example on Apify](https://is.gd/oVTPph) to inspect the inputs before you run anything. Keep your SKU column as text to preserve leading zeros. Previewing needs no account. Using your own files requires an Apify account and costs **$1 per completed workbook**.
+
 ## Try three free examples
 
 **See the dollar impact before repricing.** Use the [free offline supplier margin diagnostic](../../tools/supplier-margin) to compare two XLSX or CSV snapshots, estimate annual gross profit exposure from your projected unit volume, and download the SKUs that need review. In the fictional example, an $8 increase across 1,500 projected annual units puts $12,000 of gross profit at risk at an unchanged selling price. The diagnostic page also points to the existing $49 toolkit for comparing replacement quotes and the proposed $249/month monitoring pilot for repeat cost updates.
@@ -63,7 +69,7 @@ The example rounds `cost × (1 + tax rate) × (1 + markup rate)` to cents. Keep 
 
 [Inspect a completed Excel example](apify-synthetic.xlsx) without an account. In **Master**, CA and US both carry SKU `001`. Each row keeps its own note while the quantities update from 2 to 9 and from 8 to 4. **Changes** records which value was used. **Review** has only its headers because both records matched on store and SKU. Save your approved workbooks if you need a longer audit history.
 
-[Open the prefilled supplier-price example on Apify](https://apify.com/bizzycore/keep-my-columns/examples/compare-supplier-price-lists-and-keep-negotiated-costs) to see the inputs for a separate example that preserves negotiated costs and buyer notes. The example page is public. Starting a run requires an Apify account. Check the **$1 per completed workbook** price before starting. A second run can incur a second charge.
+[See the supplier-price example above](#compare-supplier-price-lists-by-sku-in-excel) for a separate example that preserves negotiated costs and buyer notes. A second run can incur a second charge.
 
 **Supply an explicit JSON body for API integrations.** If an integration shows a `helloWorld` placeholder, replace it with a complete input such as the synthetic example below. You can check the field names against the [current OpenAPI schema](https://api.apify.com/v2/actors/bizzycore~keep-my-columns/builds/default/openapi.json). Identifiers remain strings so their leading zeros survive.
 
