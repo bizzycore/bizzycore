@@ -8,6 +8,28 @@ Try the sample on one territory. Filter to South Carolina for automotive assembl
 
 ---
 
+## Two checks before you price a municipal bid
+
+December 22, 2026 · Free examples from BizzyCore. Both paid editions are one-time downloads. Verify deadlines and amendments with the issuer.
+
+### Cleaning contractors · How much does waiting for access cost?
+
+If two cleaners each wait 15 paid minutes for an escort three times a week, that adds 6.5 crew hours a month. At an illustrative loaded cost of $24 an hour, that's **$156 a month**. At a 20% target gross margin, allow **$195 a month** in your price for that time alone.
+
+Use your own numbers. Multiply minutes per visit by crew size, weekly visits and 52. Divide by 720 to get average monthly hours. Skip this adjustment if your estimate already includes waiting.
+
+[Brookfield, Missouri bid board](https://www.brookfieldcitymo.gov/1267/Jobs-Bids) · [Cohasset, Massachusetts bid packet](https://www.cohassetma.gov/DocumentCenter/View/15865/Municipal-Buildings-Cleaning-IFB)
+
+[Get the two cleaning bid reviews and editable crew cost estimator for $29](https://carpenterchris0.gumroad.com/l/djlgiy?utm_source=github&utm_medium=sample&utm_campaign=cleaning_dec22)
+
+### Municipal lessors · How sensitive is the bid to a rate move?
+
+[Jackson, Mississippi’s fire apparatus competition](https://www.jacksonmsbids.com/projects/21474/details/rfp-94654-011927-tax-exempt-lease-purchase-financing-for-seven-7-fire-apparatus) gives a financing amount of about $9.49 million. A 10 basis point change on $9,486,138.15 held constant for one year works out to **$9,486.14**. To estimate the actual effect, first check the draw dates and declining balance in the full packet.
+
+[Get the Jackson public notice review and editable sensitivity worksheet for $29](https://carpenterchris0.gumroad.com/l/armlpl?utm_source=github&utm_medium=sample&utm_campaign=leasing_dec22)
+
+[Request coverage for another trade or territory](mailto:bizzycore@gmail.com?subject=Bid%20coverage%20request&body=Trade%20or%20equipment%3A%0AStates%3A%0ANext%20bid%20deadline%3A%0AWhat%20would%20save%20you%20time%3F%0A)
+
 ## Water tank coatings bid example
 
 **Woodstock, Virginia · RFP-FY27-003 (eVA RFP-132700)**
