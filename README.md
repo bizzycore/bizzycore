@@ -28,6 +28,16 @@ I built these examples to help procurement teams review what changed when a supp
 - [Read the free n8n sample report](https://github.com/bizzycore/bizzycore/blob/main/workflows/supplier-alerts/supplier-intelligence-example.csv). It shows stockouts, currency changes and a quote that switches from one unit to a case.
 - [Inspect an example Excel workbook](https://github.com/bizzycore/bizzycore/blob/main/workflows/supplier-alerts/apify-synthetic.xlsx) if you need to carry negotiated costs and buyer notes into the next CSV or Excel export. [Keep My Columns on Apify](https://apify.com/bizzycore/keep-my-columns?utm_source=github&utm_medium=profile&utm_campaign=supplier_comparison&utm_content=keep_my_columns) requires an Apify account and costs $1 per completed workbook.
 
+### Commercial reviews
+
+If the PO says $8.25 and the invoice says $9.05, that’s $400 to check on 500 units. Here’s what the report looks like before you order.
+
+- [Invoice Audit](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#invoice) · $149 for one supplier. See price differences, split shipments and missing lines.
+- [Margin Protection](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#margin) · $99 for up to 500 SKUs. See which cost changes matter most at your sales volume.
+- [Pipeline Recovery](https://bizzycore-reviews.branchingkangaroo1.chatgpt.site/#pipeline) · $125 for up to 250 open deals. See overdue follow-ups and deals without an owner.
+
+Each link opens a free fictional sample with a CSV download and an option to request a custom review.
+
 ### [Free supplier margin diagnostic](tools/supplier-margin)
 
 Compare supplier XLSX, CSV, or TSV exports, map your columns, and download pricing exceptions. The tool runs offline and estimates annual gross profit exposure when you supply volume.
